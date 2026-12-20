@@ -45,6 +45,15 @@ main > h2 { margin-top: 36px; }
 .lessons .is-done::after { content: " ✓"; }
 .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .drawings figcaption { text-align: center; color: var(--ink); }
+[data-lesson] { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+[data-lesson] main { padding-bottom: 110px; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff;
+  border-top: 1px solid var(--line); padding: 8px max(12px, calc(50% - 460px)) calc(8px + env(safe-area-inset-bottom)); }
+nav a { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 4px; border-radius: 10px; }
+nav .all { color: var(--soft); }
+nav .following { background: var(--ink); color: #fff; }
+.swipe-hint { color: var(--soft); font-size: 16px; }
+@media (hover: hover) { .swipe-hint { display: none; } }
 @media (max-width: 760px) {
   .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
   .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
@@ -63,7 +72,9 @@ main > h2 { margin-top: 36px; }
 <section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bicycle"><path d="M45.1 162.5 C43.3 161.3 37.1 158.3 34.1 155.3 C31 152.2 28.3 148.3 26.6 144.3 C24.9 140.3 23.9 135.7 23.6 131.4 C23.3 127.1 23.9 122.6 25 118.4 C26.1 114.3 28 110.1 30.4 106.6 C32.8 103.1 36 99.7 39.5 97.2 C42.9 94.8 47 92.8 51.1 91.6 C55.2 90.5 59.7 90.1 64 90.3 C68.2 90.6 72.5 91.5 76.5 93.1 C80.5 94.6 84.5 96.7 87.9 99.5 C91.3 102.2 94.5 105.6 96.8 109.3 C99.1 113.1 101 117.6 101.7 122 C102.4 126.4 102.2 131.3 101.1 135.6 C100.1 139.9 97.9 144.2 95.4 147.8 C92.9 151.4 89.6 154.5 86.2 157 C82.7 159.6 78.9 161.7 74.9 163.2 C70.9 164.7 66.6 165.8 62.4 166.1 C58.1 166.4 53.4 166.2 49.2 165 C45 163.9 39 160.2 37 159.3" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M139.5 121.1 C140.2 119 141.5 112.1 143.7 108.3 C145.9 104.6 149.1 101 152.6 98.3 C156 95.7 160.3 93.7 164.4 92.4 C168.5 91.1 172.9 90.6 177.1 90.6 C181.3 90.6 185.7 91.3 189.7 92.5 C193.7 93.8 197.8 95.7 201.2 98.1 C204.6 100.6 207.9 103.9 210.3 107.4 C212.7 110.9 214.6 115.2 215.6 119.4 C216.6 123.6 216.9 128.2 216.4 132.5 C216 136.8 214.8 141.3 212.9 145.3 C211.1 149.2 208.5 153.1 205.4 156.3 C202.3 159.4 198.4 162.2 194.4 164 C190.4 165.8 185.7 166.8 181.3 167 C177 167.2 172.3 166.4 168.2 165.1 C164.2 163.7 160.2 161.5 156.8 159 C153.3 156.6 150.2 153.5 147.6 150.1 C145 146.8 142.6 143 141 138.9 C139.5 134.8 138.3 130.2 138.2 125.8 C138.2 121.3 140.2 114.5 140.5 112.3" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M61.8 128.2 L72 110.2 L82.6 92.9 L93.8 76.2 L101 93.5 L108.4 110.8 L116.2 127.7 L98 127.7 L80 127.7 L62.4 128.2" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 76.5 L115.3 76.1 L136.7 76.1 L158.2 76.2 L144.4 93.6 L130.4 111 L115.7 127.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M152.2 58 C153.7 61.9 158.2 73.4 161.1 81.2 C164 88.9 166.9 96.7 169.8 104.5 C172.7 112.3 176.9 124 178.3 127.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M89.5 76.5 C89.3 75.3 88.8 71.4 88.1 69 C87.4 66.5 85.9 63 85.5 61.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M71.6 60.6 C74.1 60.6 81.9 60.6 87 60.4 C92.1 60.3 99.6 59.9 102.1 59.8" fill="none" stroke="#DC2F2F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M151.4 58.6 C154.1 57.3 163.3 50 167.4 50.7 C171.5 51.4 174.7 60.7 176.2 62.7" fill="none" stroke="#DC2F2F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><div>
 <p class="tip"><span>Tip to draw better</span>Find the triangles in a thing before you draw it.</p>
 <p><b>New in your library:</b> Bicycle. Use it for sport, commuting or the environment.</p>
-<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button>
+<p class="swipe-hint js-only">Swipe left for the next lesson, right for the previous one.</p></div></section>
+<nav aria-label="Lessons"><a class="previous" href="69.html">‹ Previous</a><a class="all" href="../index.html">All lessons</a><a class="following" href="71.html">Next ›</a></nav>
 </main><script>const lessonNumber = document.body.dataset.lesson;
 const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
 
@@ -104,5 +115,33 @@ if (localStorage.getItem(DONE_KEY)) showDone();
 done.addEventListener("click", () => {
   localStorage.setItem(DONE_KEY, "yes");
   showDone();
+});
+
+const EDGE = 24; // The phone uses swipes from the screen edge for its own back gesture.
+const SHORTEST_SWIPE = 60;
+let swipeStart = null;
+
+function canSwipeFrom(event) {
+  const { clientX } = event.touches[0];
+  const zoomed = window.visualViewport?.scale > 1.05;
+  const timerRuns = document.querySelector("[data-running]");
+  return event.touches.length === 1 && !zoomed && !timerRuns && clientX > EDGE && clientX < innerWidth - EDGE;
+}
+
+function openNeighbour(direction) {
+  const link = document.querySelector(direction < 0 ? "nav .following" : "nav .previous");
+  if (link) location.href = link.href;
+}
+
+document.addEventListener("touchstart", (event) => {
+  swipeStart = canSwipeFrom(event) ? event.touches[0] : null;
+}, { passive: true });
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const across = event.changedTouches[0].clientX - swipeStart.clientX;
+  const down = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(across) >= SHORTEST_SWIPE && Math.abs(across) > 2 * Math.abs(down)) openNeighbour(across);
 });
 </script></body></html>

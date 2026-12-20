@@ -45,6 +45,15 @@ main > h2 { margin-top: 36px; }
 .lessons .is-done::after { content: " ✓"; }
 .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .drawings figcaption { text-align: center; color: var(--ink); }
+[data-lesson] { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+[data-lesson] main { padding-bottom: 110px; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff;
+  border-top: 1px solid var(--line); padding: 8px max(12px, calc(50% - 460px)) calc(8px + env(safe-area-inset-bottom)); }
+nav a { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 4px; border-radius: 10px; }
+nav .all { color: var(--soft); }
+nav .following { background: var(--ink); color: #fff; }
+.swipe-hint { color: var(--soft); font-size: 16px; }
+@media (hover: hover) { .swipe-hint { display: none; } }
 @media (max-width: 760px) {
   .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
   .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
@@ -63,7 +72,9 @@ main > h2 { margin-top: 36px; }
 <section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rocket"><path d="M95.9 136.4 C94.6 130.4 88.1 113.3 87.8 100.5 C87.5 87.7 88.7 73.4 94.1 59.6 C99.5 45.8 115.9 24.7 120.3 17.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M120.4 18.2 C124.7 25.2 141.1 46.8 146.4 60.3 C151.8 73.9 152.8 86.8 152.3 99.3 C151.9 111.8 145.1 129.3 143.6 135.4" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.8 135.6 C98.5 135.6 106.6 135.9 112 136 C117.4 136.1 122.6 136 128 136 C133.4 136.1 141.4 136.4 144.1 136.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M109.3 82.8 C108.9 81.9 107.5 79.2 107.2 77.3 C106.9 75.4 106.9 73.2 107.5 71.3 C108.1 69.4 109.3 67.4 110.8 66 C112.3 64.7 114.4 63.7 116.3 63.3 C118.3 62.8 120.5 63 122.3 63.5 C124.2 63.9 126.1 64.8 127.7 65.9 C129.3 67 130.8 68.5 131.8 70.2 C132.8 71.9 133.5 74.1 133.5 76.1 C133.6 78.1 133 80.4 132 82.2 C131.1 83.9 129.5 85.6 127.9 86.7 C126.3 87.9 124.2 88.8 122.2 89.1 C120.3 89.4 118 89.3 116.1 88.7 C114.3 88.1 112.4 86.9 111 85.5 C109.5 84.2 108.2 81.3 107.7 80.5" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M90.7 104.5 L81.8 113.8 L72.8 123.8 L64.2 133.7 L63.7 147 L64.1 160 L74.5 151.8 L85.2 143.8 L96.5 135.8" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M148.5 104 L157.6 114.4 L166.6 124.4 L175.6 133.8 L176.3 147 L175.8 160.3 L165.2 152.2 L154.5 144.2 L144.4 135.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M103.9 142.6 C103.5 145.6 98.6 152.7 101.4 160.2 C104.2 167.8 114.5 188 120.7 188 C126.8 187.9 135.6 167.6 138.3 159.9 C141 152.2 136.9 144.8 136.6 141.8" fill="none" stroke="#DC2F2F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M120.3 145.8 C120.3 147.5 120.4 152.5 120.4 156 C120.3 159.5 119.9 164.7 119.8 166.5" fill="none" stroke="#DC2F2F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><div>
 <p class="tip"><span>Tip to draw better</span>Draw a curve in one go and never in small hairy strokes.</p>
 <p><b>New in your library:</b> Rocket. Use it for a launch, a start or fast growth.</p>
-<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button>
+<p class="swipe-hint js-only">Swipe left for the next lesson, right for the previous one.</p></div></section>
+<nav aria-label="Lessons"><a class="previous" href="60.html">‹ Previous</a><a class="all" href="../index.html">All lessons</a><a class="following" href="62.html">Next ›</a></nav>
 </main><script>const lessonNumber = document.body.dataset.lesson;
 const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
 
@@ -104,5 +115,33 @@ if (localStorage.getItem(DONE_KEY)) showDone();
 done.addEventListener("click", () => {
   localStorage.setItem(DONE_KEY, "yes");
   showDone();
+});
+
+const EDGE = 24; // The phone uses swipes from the screen edge for its own back gesture.
+const SHORTEST_SWIPE = 60;
+let swipeStart = null;
+
+function canSwipeFrom(event) {
+  const { clientX } = event.touches[0];
+  const zoomed = window.visualViewport?.scale > 1.05;
+  const timerRuns = document.querySelector("[data-running]");
+  return event.touches.length === 1 && !zoomed && !timerRuns && clientX > EDGE && clientX < innerWidth - EDGE;
+}
+
+function openNeighbour(direction) {
+  const link = document.querySelector(direction < 0 ? "nav .following" : "nav .previous");
+  if (link) location.href = link.href;
+}
+
+document.addEventListener("touchstart", (event) => {
+  swipeStart = canSwipeFrom(event) ? event.touches[0] : null;
+}, { passive: true });
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const across = event.changedTouches[0].clientX - swipeStart.clientX;
+  const down = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(across) >= SHORTEST_SWIPE && Math.abs(across) > 2 * Math.abs(down)) openNeighbour(across);
 });
 </script></body></html>

@@ -45,6 +45,15 @@ main > h2 { margin-top: 36px; }
 .lessons .is-done::after { content: " ✓"; }
 .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .drawings figcaption { text-align: center; color: var(--ink); }
+[data-lesson] { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+[data-lesson] main { padding-bottom: 110px; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff;
+  border-top: 1px solid var(--line); padding: 8px max(12px, calc(50% - 460px)) calc(8px + env(safe-area-inset-bottom)); }
+nav a { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 4px; border-radius: 10px; }
+nav .all { color: var(--soft); }
+nav .following { background: var(--ink); color: #fff; }
+.swipe-hint { color: var(--soft); font-size: 16px; }
+@media (hover: hover) { .swipe-hint { display: none; } }
 @media (max-width: 760px) {
   .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
   .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
@@ -63,7 +72,9 @@ main > h2 { margin-top: 36px; }
 <section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Signpost"><path d="M114.3 25.9 C114.4 31.1 114.7 46.5 114.8 56.8 C115 67.1 115.2 77.3 115.3 87.6 C115.4 97.9 115.4 108.1 115.3 118.4 C115.2 128.7 115 138.9 114.8 149.2 C114.6 159.5 114.1 175.2 114 180.4" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M125.8 26 C125.8 31.2 126 46.5 126 56.8 C126 67.1 126 77.3 126 87.6 C126 97.9 126 108.1 126 118.4 C126 128.7 126 139 126 149.2 C126 159.4 126.1 174.4 126.1 179.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M114.2 26.1 C115.2 26.1 118.1 26 120 26 C121.9 26 124.5 26.2 125.4 26.2" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M74.2 179.8 C78 180 89.4 180.7 97 181 C104.6 181.2 112.3 181.4 120 181.4 C127.7 181.4 135.2 181.1 143 181 C150.8 180.8 162.6 180.4 166.5 180.3" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 40 L180 40 L200 57 L180 74 L104 74 Z" fill="#FFFFFF" stroke="none"/><path d="M104.2 40.3 L129.3 40.2 L154.7 40.2 L180.1 39.5 L190.3 48.2 L200 57.2 L190.2 65.7 L180.3 74.5 L154.7 73.9 L129.3 73.9 L103.7 73.6 L104 57 L104.4 39.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M136 88 L60 88 L40 105 L60 122 L136 122 Z" fill="#FFFFFF" stroke="none"/><path d="M135.7 88.4 L110.7 87.6 L85.3 87.6 L59.4 88.1 L50.1 96.6 L39.6 104.6 L50.2 113.3 L60.1 122 L85.3 122.9 L110.7 122.9 L136.1 122.4 L135.3 105 L135.4 88" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M139.9 66.1 L145.9 47.9 L152.1 66.2" fill="none" stroke="#15924B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M142.1 60.2 L149.9 59.9" fill="none" stroke="#15924B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.1 96.2 L86.2 114" fill="none" stroke="#DC2F2F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M85.9 96.1 C87.2 96.1 91.9 95.7 93.6 96.1 C95.4 96.5 95.9 97.3 96.4 98.4 C96.9 99.5 96.8 101.5 96.4 102.6 C96 103.7 95.7 104.7 93.9 105 C92.2 105.4 87.3 104.9 86 104.9" fill="none" stroke="#DC2F2F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.2 105.1 C87.5 105 92.5 104.4 94.4 104.8 C96.3 105.3 96.9 106.8 97.4 107.9 C97.9 108.9 98.1 110.2 97.6 111.1 C97 112.1 96.2 113.3 94.3 113.8 C92.4 114.3 87.5 114.1 86.2 114.1" fill="none" stroke="#DC2F2F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><div>
 <p class="tip"><span>Tip to draw better</span>Turn the paper when a direction feels hard for your hand.</p>
 <p><b>New in your library:</b> Signpost. Use it for a decision, a choice or two options.</p>
-<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button>
+<p class="swipe-hint js-only">Swipe left for the next lesson, right for the previous one.</p></div></section>
+<nav aria-label="Lessons"><a class="previous" href="49.html">‹ Previous</a><a class="all" href="../index.html">All lessons</a><a class="following" href="51.html">Next ›</a></nav>
 </main><script>const lessonNumber = document.body.dataset.lesson;
 const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
 
@@ -104,5 +115,33 @@ if (localStorage.getItem(DONE_KEY)) showDone();
 done.addEventListener("click", () => {
   localStorage.setItem(DONE_KEY, "yes");
   showDone();
+});
+
+const EDGE = 24; // The phone uses swipes from the screen edge for its own back gesture.
+const SHORTEST_SWIPE = 60;
+let swipeStart = null;
+
+function canSwipeFrom(event) {
+  const { clientX } = event.touches[0];
+  const zoomed = window.visualViewport?.scale > 1.05;
+  const timerRuns = document.querySelector("[data-running]");
+  return event.touches.length === 1 && !zoomed && !timerRuns && clientX > EDGE && clientX < innerWidth - EDGE;
+}
+
+function openNeighbour(direction) {
+  const link = document.querySelector(direction < 0 ? "nav .following" : "nav .previous");
+  if (link) location.href = link.href;
+}
+
+document.addEventListener("touchstart", (event) => {
+  swipeStart = canSwipeFrom(event) ? event.touches[0] : null;
+}, { passive: true });
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const across = event.changedTouches[0].clientX - swipeStart.clientX;
+  const down = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(across) >= SHORTEST_SWIPE && Math.abs(across) > 2 * Math.abs(down)) openNeighbour(across);
 });
 </script></body></html>

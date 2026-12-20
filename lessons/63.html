@@ -45,6 +45,15 @@ main > h2 { margin-top: 36px; }
 .lessons .is-done::after { content: " ✓"; }
 .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .drawings figcaption { text-align: center; color: var(--ink); }
+[data-lesson] { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+[data-lesson] main { padding-bottom: 110px; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff;
+  border-top: 1px solid var(--line); padding: 8px max(12px, calc(50% - 460px)) calc(8px + env(safe-area-inset-bottom)); }
+nav a { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 4px; border-radius: 10px; }
+nav .all { color: var(--soft); }
+nav .following { background: var(--ink); color: #fff; }
+.swipe-hint { color: var(--soft); font-size: 16px; }
+@media (hover: hover) { .swipe-hint { display: none; } }
 @media (max-width: 760px) {
   .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
   .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
@@ -63,7 +72,9 @@ main > h2 { margin-top: 36px; }
 <section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hourglass"><path d="M69.6 25.6 C73.9 25.7 86.6 26.4 95 26.6 C103.4 26.8 111.7 26.9 120 26.9 C128.3 26.9 136.6 26.9 145 26.6 C153.4 26.4 166 25.6 170.2 25.4" fill="none" stroke="#1D2433" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M69.7 173.7 C73.9 173.7 86.6 174.1 95 174.1 C103.4 174.2 111.7 174.2 120 174.2 C128.3 174.2 136.8 174.2 145 174.1 C153.2 174.1 165.4 173.8 169.5 173.7" fill="none" stroke="#1D2433" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M82.4 30.4 C82.6 35 78.8 47.3 83.6 58 C88.5 68.7 106.7 86.6 111.5 94.5 C116.3 102.5 117.1 97.8 112.4 105.8 C107.8 113.7 88.8 131.4 83.7 142.1 C78.5 152.7 82 165.2 81.7 169.8" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M157.5 29.6 C157.3 34.2 161.1 46.6 156.3 57.3 C151.5 68.1 133.5 86 128.7 94 C123.9 102 123.2 97.6 127.7 105.5 C132.2 113.5 150.4 130.6 155.5 141.4 C160.6 152.3 158 165.6 158.5 170.4" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 66 L142 66 L120 92 Z" fill="#DC2F2F" stroke="none"/><path d="M97.9 65.7 L112.7 65.9 L127.3 65.9 L142.2 65.6 L131 79 L119.8 92.2 L109.4 78.7 L98.2 66.1" fill="none" stroke="#DC2F2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M120.3 92.2 C120.3 94.8 120.2 102.7 120.2 108 C120.2 113.3 120.2 118.7 120.2 124 C120.2 129.3 120.3 137.2 120.3 139.9" fill="none" stroke="#DC2F2F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 164 L120 142 L146 164 Z" fill="#DC2F2F" stroke="none"/><path d="M94.6 164.1 L106.9 152.9 L120.2 142.5 L133.1 152.9 L145.6 164 L128.7 164.8 L111.3 164.8 L93.9 164.3" fill="none" stroke="#DC2F2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><div>
 <p class="tip"><span>Tip to draw better</span>Say the shapes in your head: triangle, circle, line.</p>
 <p><b>New in your library:</b> Hourglass. Use it for waiting, a deadline or patience.</p>
-<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button>
+<p class="swipe-hint js-only">Swipe left for the next lesson, right for the previous one.</p></div></section>
+<nav aria-label="Lessons"><a class="previous" href="62.html">‹ Previous</a><a class="all" href="../index.html">All lessons</a><a class="following" href="64.html">Next ›</a></nav>
 </main><script>const lessonNumber = document.body.dataset.lesson;
 const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
 
@@ -104,5 +115,33 @@ if (localStorage.getItem(DONE_KEY)) showDone();
 done.addEventListener("click", () => {
   localStorage.setItem(DONE_KEY, "yes");
   showDone();
+});
+
+const EDGE = 24; // The phone uses swipes from the screen edge for its own back gesture.
+const SHORTEST_SWIPE = 60;
+let swipeStart = null;
+
+function canSwipeFrom(event) {
+  const { clientX } = event.touches[0];
+  const zoomed = window.visualViewport?.scale > 1.05;
+  const timerRuns = document.querySelector("[data-running]");
+  return event.touches.length === 1 && !zoomed && !timerRuns && clientX > EDGE && clientX < innerWidth - EDGE;
+}
+
+function openNeighbour(direction) {
+  const link = document.querySelector(direction < 0 ? "nav .following" : "nav .previous");
+  if (link) location.href = link.href;
+}
+
+document.addEventListener("touchstart", (event) => {
+  swipeStart = canSwipeFrom(event) ? event.touches[0] : null;
+}, { passive: true });
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const across = event.changedTouches[0].clientX - swipeStart.clientX;
+  const down = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(across) >= SHORTEST_SWIPE && Math.abs(across) > 2 * Math.abs(down)) openNeighbour(across);
 });
 </script></body></html>

@@ -45,6 +45,15 @@ main > h2 { margin-top: 36px; }
 .lessons .is-done::after { content: " ✓"; }
 .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .drawings figcaption { text-align: center; color: var(--ink); }
+[data-lesson] { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+[data-lesson] main { padding-bottom: 110px; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff;
+  border-top: 1px solid var(--line); padding: 8px max(12px, calc(50% - 460px)) calc(8px + env(safe-area-inset-bottom)); }
+nav a { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 4px; border-radius: 10px; }
+nav .all { color: var(--soft); }
+nav .following { background: var(--ink); color: #fff; }
+.swipe-hint { color: var(--soft); font-size: 16px; }
+@media (hover: hover) { .swipe-hint { display: none; } }
 @media (max-width: 760px) {
   .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
   .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
@@ -63,7 +72,9 @@ main > h2 { margin-top: 36px; }
 <section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tent"><path d="M33.5 164.3 L49.7 140.8 L65.3 117.7 L80.9 94.5 L96.5 71.2 L112.5 47.6 L128.4 70.7 L144.5 93.6 L160.1 116.8 L175.2 140.3 L190.3 163.6 L158.8 165.3 L127.6 166.1 L96.4 166.1 L65.2 165.3 L34.6 163.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M111.7 48.5 C111.1 47.3 109.1 43.5 107.8 41.1 C106.4 38.8 104.3 35.5 103.6 34.4" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M111.9 47.8 C112.6 46.7 114.8 43.4 116.1 41.1 C117.4 38.7 119.3 35.1 119.9 33.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M112.2 80.2 L106 100.9 L100.3 121.8 L95 142.9 L90.2 163.6 L104.7 163.3 L119.3 163.3 L134.5 163.6 L127.7 143.2 L121.9 122.3 L116.7 101.2 L112.3 79.5" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M204.2 47.3 L210.8 64.9 L218.5 82.4 L227.4 99.4 L211.7 99.6 L196.3 99.6 L180.9 99.8 L188 81.7 L195.7 64.2 L204.3 47.2" fill="none" stroke="#15924B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M204.4 99.2 C204.3 100.1 204.1 103 204.1 104.8 C204.1 106.5 204.3 108.8 204.3 109.6" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 168 C197.3 165.7 191.3 159.7 192 154 C192.7 148.3 200 134 204 134 C208 134 215.3 148.3 216 154 C216.7 159.7 210.7 165.7 208 168 C205.3 170.3 202.7 170.3 200 168" fill="#DC2F2F" stroke="none"/><path d="M199.9 167.8 C198.5 165.6 191.1 159.8 191.8 154.1 C192.6 148.4 200.4 133.9 204.3 133.8 C208.3 133.7 214.9 147.7 215.6 153.4 C216.3 159.1 209.6 165.5 208.4 168" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M187.4 172.4 C190.2 172.4 198.6 172.6 204 172.5 C209.4 172.3 217.1 171.6 219.7 171.4" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><div>
 <p class="tip"><span>Tip to draw better</span>Draw near things bigger and lower on the page.</p>
 <p><b>New in your library:</b> Tent. Use it for camping, nature or a weekend.</p>
-<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button>
+<p class="swipe-hint js-only">Swipe left for the next lesson, right for the previous one.</p></div></section>
+<nav aria-label="Lessons"><a class="previous" href="83.html">‹ Previous</a><a class="all" href="../index.html">All lessons</a><a class="following" href="85.html">Next ›</a></nav>
 </main><script>const lessonNumber = document.body.dataset.lesson;
 const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
 
@@ -104,5 +115,33 @@ if (localStorage.getItem(DONE_KEY)) showDone();
 done.addEventListener("click", () => {
   localStorage.setItem(DONE_KEY, "yes");
   showDone();
+});
+
+const EDGE = 24; // The phone uses swipes from the screen edge for its own back gesture.
+const SHORTEST_SWIPE = 60;
+let swipeStart = null;
+
+function canSwipeFrom(event) {
+  const { clientX } = event.touches[0];
+  const zoomed = window.visualViewport?.scale > 1.05;
+  const timerRuns = document.querySelector("[data-running]");
+  return event.touches.length === 1 && !zoomed && !timerRuns && clientX > EDGE && clientX < innerWidth - EDGE;
+}
+
+function openNeighbour(direction) {
+  const link = document.querySelector(direction < 0 ? "nav .following" : "nav .previous");
+  if (link) location.href = link.href;
+}
+
+document.addEventListener("touchstart", (event) => {
+  swipeStart = canSwipeFrom(event) ? event.touches[0] : null;
+}, { passive: true });
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const across = event.changedTouches[0].clientX - swipeStart.clientX;
+  const down = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(across) >= SHORTEST_SWIPE && Math.abs(across) > 2 * Math.abs(down)) openNeighbour(across);
 });
 </script></body></html>

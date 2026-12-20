@@ -45,6 +45,15 @@ main > h2 { margin-top: 36px; }
 .lessons .is-done::after { content: " ✓"; }
 .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .drawings figcaption { text-align: center; color: var(--ink); }
+[data-lesson] { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+[data-lesson] main { padding-bottom: 110px; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff;
+  border-top: 1px solid var(--line); padding: 8px max(12px, calc(50% - 460px)) calc(8px + env(safe-area-inset-bottom)); }
+nav a { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 4px; border-radius: 10px; }
+nav .all { color: var(--soft); }
+nav .following { background: var(--ink); color: #fff; }
+.swipe-hint { color: var(--soft); font-size: 16px; }
+@media (hover: hover) { .swipe-hint { display: none; } }
 @media (max-width: 760px) {
   .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
   .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
@@ -63,7 +72,9 @@ main > h2 { margin-top: 36px; }
 <section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pizza"><path d="M38.2 57.7 C44.5 53.7 62 39.1 75.6 33.9 C89.1 28.7 104.8 26.4 119.5 26.5 C134.2 26.6 150 29.4 163.9 34.6 C177.7 39.9 196.2 54 202.7 57.8" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.7 73.7 C51.5 70.4 68 58.4 80.5 53.7 C93 49.1 107.3 46 120.6 46 C134 46 148.4 49.2 160.7 53.8 C173 58.4 188.7 70.3 194.4 73.6" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.8 57.8 C38.5 59.2 40.5 63.3 41.8 66.1 C43.1 68.9 44.8 73.1 45.4 74.4" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M202.4 57.5 C201.7 58.9 199.4 63.4 198.1 66.1 C196.8 68.7 195.1 72.4 194.5 73.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.6 73.7 L59.6 96.4 L73.7 118.5 L88.5 140.1 L104 161.2 L119.5 181.7 L134.1 159.9 L148.5 138 L163.3 116.4 L178.5 95.1 L194 73.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M101.4 83.5 C101.4 84.2 101.3 84.9 101.2 85.6 C101.1 86.3 100.8 87 100.6 87.7 C100.3 88.4 100 89 99.6 89.6 C99.2 90.2 98.7 90.8 98.2 91.3 C97.7 91.8 97.1 92.2 96.5 92.6 C95.9 93 95.3 93.4 94.6 93.7 C94 93.9 93.3 94.1 92.6 94.3 C91.9 94.4 91.1 94.5 90.4 94.5 C89.7 94.5 89 94.4 88.3 94.3 C87.6 94.1 86.9 93.9 86.2 93.7 C85.5 93.4 84.9 93 84.3 92.6 C83.7 92.2 83.1 91.8 82.6 91.3 C82.1 90.8 81.7 90.2 81.3 89.6 C80.9 89 80.5 88.4 80.2 87.7 C80 87 79.8 86.3 79.6 85.6 C79.5 84.9 79.4 84.2 79.4 83.5 C79.4 82.8 79.5 82.1 79.6 81.4 C79.8 80.7 80 79.9 80.2 79.3 C80.5 78.6 80.9 78 81.3 77.4 C81.7 76.8 82.1 76.2 82.6 75.7 C83.1 75.2 83.7 74.7 84.3 74.4 C84.9 74 85.5 73.6 86.2 73.3 C86.9 73.1 87.6 72.8 88.3 72.7 C89 72.6 89.7 72.5 90.4 72.5 C91.1 72.5 91.9 72.6 92.6 72.7 C93.3 72.8 94 73.1 94.6 73.3 C95.3 73.6 95.9 74 96.5 74.4 C97.1 74.7 97.7 75.2 98.2 75.7 C98.7 76.2 99.2 76.8 99.6 77.4 C100 78 100.3 78.6 100.6 79.3 C100.8 79.9 101.1 80.7 101.2 81.4 C101.3 82.1 101.4 82.8 101.4 83.5" fill="#DC2F2F" stroke="none"/><path d="M102 86 C101.5 86.7 100.2 88.9 99 90 C97.8 91 96.3 92 94.8 92.6 C93.2 93.1 91.3 93.4 89.7 93.1 C88 92.8 86.2 92 84.9 90.9 C83.6 89.8 82.5 88.2 81.8 86.7 C81.2 85.2 80.9 83.3 80.9 81.7 C81 80 81.5 78.2 82.2 76.7 C83 75.3 84.3 73.9 85.7 73 C87 72 88.7 71.4 90.4 71.1 C92 70.8 93.9 70.9 95.5 71.3 C97.1 71.8 98.9 72.6 100.2 73.8 C101.4 74.9 102.5 76.7 103 78.3 C103.5 79.9 103.5 81.9 103.2 83.6 C102.8 85.2 101.3 87.4 101 88.2" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M148.4 76.8 C148.4 77.6 148.3 78.3 148.2 79 C148 79.7 147.8 80.4 147.5 81 C147.3 81.7 146.9 82.4 146.5 82.9 C146.1 83.5 145.6 84.1 145.1 84.6 C144.6 85.1 144.1 85.6 143.5 86 C142.9 86.4 142.2 86.7 141.6 87 C140.9 87.3 140.2 87.5 139.5 87.6 C138.8 87.8 138.1 87.8 137.4 87.8 C136.6 87.8 135.9 87.8 135.2 87.6 C134.5 87.5 133.8 87.3 133.2 87 C132.5 86.7 131.8 86.4 131.3 86 C130.7 85.6 130.1 85.1 129.6 84.6 C129.1 84.1 128.6 83.5 128.2 82.9 C127.8 82.4 127.5 81.7 127.2 81 C126.9 80.4 126.7 79.7 126.6 79 C126.4 78.3 126.4 77.6 126.4 76.8 C126.4 76.1 126.4 75.4 126.6 74.7 C126.7 74 126.9 73.3 127.2 72.6 C127.5 72 127.8 71.3 128.2 70.7 C128.6 70.1 129.1 69.6 129.6 69.1 C130.1 68.6 130.7 68.1 131.3 67.7 C131.8 67.3 132.5 66.9 133.2 66.7 C133.8 66.4 134.5 66.2 135.2 66 C135.9 65.9 136.6 65.8 137.4 65.8 C138.1 65.8 138.8 65.9 139.5 66 C140.2 66.2 140.9 66.4 141.6 66.7 C142.2 66.9 142.9 67.3 143.5 67.7 C144.1 68.1 144.6 68.6 145.1 69.1 C145.6 69.6 146.1 70.1 146.5 70.7 C146.9 71.3 147.3 72 147.5 72.6 C147.8 73.3 148 74 148.2 74.7 C148.3 75.4 148.4 76.1 148.4 76.8" fill="#DC2F2F" stroke="none"/><path d="M133.7 65.8 C134.5 65.7 137.1 65 138.7 65.1 C140.4 65.3 142.1 65.8 143.5 66.6 C144.9 67.4 146.3 68.7 147.2 70 C148.1 71.4 148.7 73.2 148.9 74.8 C149.1 76.4 148.9 78.3 148.4 79.9 C147.9 81.4 147 83.1 145.8 84.3 C144.6 85.5 142.9 86.6 141.3 87 C139.6 87.5 137.7 87.4 136 87 C134.4 86.6 132.8 85.7 131.5 84.7 C130.2 83.6 129.1 82.3 128.3 80.9 C127.5 79.4 126.8 77.7 126.7 76 C126.6 74.3 126.9 72.3 127.6 70.8 C128.3 69.2 129.7 67.7 131.1 66.7 C132.5 65.8 135.2 65.2 136 64.9" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M129.3 121.7 C129.3 122.4 129.2 123.2 129.1 123.9 C129 124.6 128.7 125.3 128.5 125.9 C128.2 126.6 127.9 127.2 127.5 127.8 C127.1 128.4 126.6 129 126.1 129.5 C125.6 130 125 130.5 124.4 130.9 C123.8 131.3 123.2 131.6 122.5 131.9 C121.9 132.1 121.2 132.4 120.5 132.5 C119.8 132.6 119 132.7 118.3 132.7 C117.6 132.7 116.9 132.6 116.2 132.5 C115.5 132.4 114.8 132.1 114.1 131.9 C113.4 131.6 112.8 131.3 112.2 130.9 C111.6 130.5 111 130 110.5 129.5 C110 129 109.6 128.4 109.2 127.8 C108.8 127.2 108.4 126.6 108.1 125.9 C107.9 125.3 107.7 124.6 107.5 123.9 C107.4 123.2 107.3 122.4 107.3 121.7 C107.3 121 107.4 120.3 107.5 119.6 C107.7 118.9 107.9 118.2 108.1 117.5 C108.4 116.8 108.8 116.2 109.2 115.6 C109.6 115 110 114.4 110.5 113.9 C111 113.4 111.6 113 112.2 112.6 C112.8 112.2 113.4 111.8 114.1 111.5 C114.8 111.3 115.5 111.1 116.2 110.9 C116.9 110.8 117.6 110.7 118.3 110.7 C119 110.7 119.8 110.8 120.5 110.9 C121.2 111.1 121.9 111.3 122.5 111.5 C123.2 111.8 123.8 112.2 124.4 112.6 C125 113 125.6 113.4 126.1 113.9 C126.6 114.4 127.1 115 127.5 115.6 C127.9 116.2 128.2 116.8 128.5 117.5 C128.7 118.2 129 118.9 129.1 119.6 C129.2 120.3 129.3 121 129.3 121.7" fill="#DC2F2F" stroke="none"/><path d="M129.3 122.1 C129.1 122.9 128.7 125.6 127.8 127 C127 128.4 125.7 129.7 124.3 130.6 C123 131.5 121.4 132.2 119.8 132.5 C118.2 132.9 116.4 133 114.8 132.7 C113.2 132.3 111.3 131.5 110.1 130.3 C108.8 129.2 107.8 127.5 107.3 125.9 C106.7 124.3 106.7 122.4 107 120.7 C107.2 119.1 107.9 117.4 108.8 116 C109.7 114.6 111 113.3 112.5 112.4 C113.9 111.6 115.7 111 117.3 110.9 C119 110.7 120.8 111.1 122.4 111.7 C124 112.3 125.5 113.4 126.7 114.6 C127.8 115.9 128.9 117.6 129.3 119.3 C129.7 120.9 129.3 123.7 129.2 124.6" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="114" cy="62" r="4" fill="#15924B" stroke="none"/><circle cx="116" cy="94" r="4" fill="#15924B" stroke="none"/><circle cx="160" cy="84" r="4" fill="#15924B" stroke="none"/><circle cx="100" cy="110" r="4" fill="#15924B" stroke="none"/><circle cx="122" cy="148" r="4" fill="#15924B" stroke="none"/></svg></figure><div>
 <p class="tip"><span>Tip to draw better</span>Scatter small details unevenly, and they look natural.</p>
 <p><b>New in your library:</b> Pizza. Use it for lunch, a party or a slice of something.</p>
-<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button>
+<p class="swipe-hint js-only">Swipe left for the next lesson, right for the previous one.</p></div></section>
+<nav aria-label="Lessons"><a class="previous" href="73.html">‹ Previous</a><a class="all" href="../index.html">All lessons</a><a class="following" href="75.html">Next ›</a></nav>
 </main><script>const lessonNumber = document.body.dataset.lesson;
 const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
 
@@ -104,5 +115,33 @@ if (localStorage.getItem(DONE_KEY)) showDone();
 done.addEventListener("click", () => {
   localStorage.setItem(DONE_KEY, "yes");
   showDone();
+});
+
+const EDGE = 24; // The phone uses swipes from the screen edge for its own back gesture.
+const SHORTEST_SWIPE = 60;
+let swipeStart = null;
+
+function canSwipeFrom(event) {
+  const { clientX } = event.touches[0];
+  const zoomed = window.visualViewport?.scale > 1.05;
+  const timerRuns = document.querySelector("[data-running]");
+  return event.touches.length === 1 && !zoomed && !timerRuns && clientX > EDGE && clientX < innerWidth - EDGE;
+}
+
+function openNeighbour(direction) {
+  const link = document.querySelector(direction < 0 ? "nav .following" : "nav .previous");
+  if (link) location.href = link.href;
+}
+
+document.addEventListener("touchstart", (event) => {
+  swipeStart = canSwipeFrom(event) ? event.touches[0] : null;
+}, { passive: true });
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const across = event.changedTouches[0].clientX - swipeStart.clientX;
+  const down = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(across) >= SHORTEST_SWIPE && Math.abs(across) > 2 * Math.abs(down)) openNeighbour(across);
 });
 </script></body></html>

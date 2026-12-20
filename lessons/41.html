@@ -45,6 +45,15 @@ main > h2 { margin-top: 36px; }
 .lessons .is-done::after { content: " ✓"; }
 .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .drawings figcaption { text-align: center; color: var(--ink); }
+[data-lesson] { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+[data-lesson] main { padding-bottom: 110px; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff;
+  border-top: 1px solid var(--line); padding: 8px max(12px, calc(50% - 460px)) calc(8px + env(safe-area-inset-bottom)); }
+nav a { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 4px; border-radius: 10px; }
+nav .all { color: var(--soft); }
+nav .following { background: var(--ink); color: #fff; }
+.swipe-hint { color: var(--soft); font-size: 16px; }
+@media (hover: hover) { .swipe-hint { display: none; } }
 @media (max-width: 760px) {
   .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
   .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
@@ -63,7 +72,9 @@ main > h2 { margin-top: 36px; }
 <section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coins"><path d="M58.4 56.6 C61.3 56.1 69.6 54 75.8 53.3 C81.9 52.7 88.8 52.4 95.3 52.5 C101.8 52.6 108.8 53.1 114.6 54 C120.5 55 126.7 56.5 130.5 58.2 C134.3 60 136.9 62.4 137.5 64.6 C138 66.7 136.4 69.1 133.8 71.1 C131.2 73 126.8 74.9 121.8 76.4 C116.9 77.8 110.5 79 104.1 79.5 C97.8 80.1 90.2 80.3 83.7 79.9 C77.2 79.5 70.4 78.5 65.1 77.2 C59.7 76 54.7 74.2 51.5 72.3 C48.2 70.4 45.8 68 45.7 65.8 C45.5 63.7 47.3 61.1 50.6 59.2 C53.9 57.3 62.9 55.2 65.4 54.4" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M48.3 65.6 C48.2 67.5 47.8 73.3 47.7 77 C47.6 80.7 47.8 85.8 47.8 87.6" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M135.8 65.9 C135.9 67.7 136.2 73.2 136.2 77 C136.3 80.8 136 86.6 136 88.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M48.2 88.5 C50.4 90.1 54 95.8 61.4 98 C68.8 100.1 82.4 101.2 92.6 101.4 C102.8 101.6 115.2 101.1 122.4 99 C129.6 96.8 133.4 90.3 135.6 88.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 92.4 C48 94.2 47.9 99.5 47.9 103 C47.8 106.5 47.6 111.9 47.6 113.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M135.5 91.8 C135.6 93.7 136 99.4 136.2 103 C136.3 106.6 136.5 111.7 136.5 113.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M47.6 113.6 C49.8 115.5 53.4 122.5 60.8 125 C68.1 127.5 81.2 128.4 91.5 128.4 C101.8 128.3 114.8 127.2 122.3 124.7 C129.8 122.3 134.1 115.4 136.4 113.6" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M48.3 117.7 C48.2 119.6 48 125.3 47.9 129 C47.8 132.7 47.6 137.8 47.6 139.6" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M136.1 118.5 C136.1 120.2 136.2 125.5 136.2 129 C136.2 132.5 136.2 137.7 136.2 139.4" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M48.5 139.6 C50.6 141.4 54.2 147.7 61.4 150.1 C68.5 152.5 81.1 154.1 91.3 154.1 C101.5 154.2 115 152.7 122.5 150.3 C130 148 133.9 141.9 136.2 140.2" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M180.3 149.9 C180.2 145.8 180 133.3 179.9 125 C179.8 116.7 179.9 108.3 179.9 100 C179.9 91.7 179.9 83.4 179.9 75 C179.9 66.6 179.9 54 179.9 49.8" fill="none" stroke="#15924B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M189.7 67.6 L184.6 58.9 L180.3 49.5 L175.3 58.8 L171 67.8" fill="none" stroke="#15924B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><div>
 <p class="tip"><span>Tip to draw better</span>Make the bottom curve as round as the top oval.</p>
 <p><b>New in your library:</b> Coins. Use it for money, costs or savings.</p>
-<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button>
+<p class="swipe-hint js-only">Swipe left for the next lesson, right for the previous one.</p></div></section>
+<nav aria-label="Lessons"><a class="previous" href="40.html">‹ Previous</a><a class="all" href="../index.html">All lessons</a><a class="following" href="42.html">Next ›</a></nav>
 </main><script>const lessonNumber = document.body.dataset.lesson;
 const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
 
@@ -104,5 +115,33 @@ if (localStorage.getItem(DONE_KEY)) showDone();
 done.addEventListener("click", () => {
   localStorage.setItem(DONE_KEY, "yes");
   showDone();
+});
+
+const EDGE = 24; // The phone uses swipes from the screen edge for its own back gesture.
+const SHORTEST_SWIPE = 60;
+let swipeStart = null;
+
+function canSwipeFrom(event) {
+  const { clientX } = event.touches[0];
+  const zoomed = window.visualViewport?.scale > 1.05;
+  const timerRuns = document.querySelector("[data-running]");
+  return event.touches.length === 1 && !zoomed && !timerRuns && clientX > EDGE && clientX < innerWidth - EDGE;
+}
+
+function openNeighbour(direction) {
+  const link = document.querySelector(direction < 0 ? "nav .following" : "nav .previous");
+  if (link) location.href = link.href;
+}
+
+document.addEventListener("touchstart", (event) => {
+  swipeStart = canSwipeFrom(event) ? event.touches[0] : null;
+}, { passive: true });
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const across = event.changedTouches[0].clientX - swipeStart.clientX;
+  const down = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(across) >= SHORTEST_SWIPE && Math.abs(across) > 2 * Math.abs(down)) openNeighbour(across);
 });
 </script></body></html>

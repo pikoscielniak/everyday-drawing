@@ -45,6 +45,15 @@ main > h2 { margin-top: 36px; }
 .lessons .is-done::after { content: " ✓"; }
 .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .drawings figcaption { text-align: center; color: var(--ink); }
+[data-lesson] { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+[data-lesson] main { padding-bottom: 110px; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff;
+  border-top: 1px solid var(--line); padding: 8px max(12px, calc(50% - 460px)) calc(8px + env(safe-area-inset-bottom)); }
+nav a { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 4px; border-radius: 10px; }
+nav .all { color: var(--soft); }
+nav .following { background: var(--ink); color: #fff; }
+.swipe-hint { color: var(--soft); font-size: 16px; }
+@media (hover: hover) { .swipe-hint { display: none; } }
 @media (max-width: 760px) {
   .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
   .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
@@ -63,7 +72,9 @@ main > h2 { margin-top: 36px; }
 <section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dumbbell"><path d="M85.4 92.5 C89.1 92.3 100.2 91.8 107.7 91.6 C115.2 91.5 122.9 91.6 130.5 91.6 C138.1 91.6 149.5 91.8 153.4 91.8" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M152.2 91.1 C152.2 92.8 152.3 97.6 152.3 100.9 C152.3 104.2 152.2 109.1 152.2 110.8" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M153.4 108.6 C149.6 108.5 138.1 108.5 130.5 108.5 C122.9 108.4 115.4 108.6 107.7 108.5 C100.1 108.3 88.4 107.9 84.5 107.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M88.3 109.1 C88.3 107.6 88.2 103.2 88 100.2 C87.9 97.1 87.7 92.3 87.7 90.8" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M81.8 55.3 C84.5 55.4 83.6 55.6 84.3 56 C85 56.4 85.7 57.1 86.1 57.8 C86.5 58.5 86.7 58 86.8 60.3 C86.9 62.6 86.8 67.7 86.8 71.5 C86.8 75.2 86.8 78.9 86.8 82.6 C86.8 86.3 86.8 90 86.8 93.7 C86.8 97.5 86.8 101.2 86.8 104.9 C86.8 108.6 86.8 112.3 86.8 116 C86.8 119.7 86.8 123.5 86.8 127.2 C86.8 130.9 86.9 136 86.8 138.3 C86.7 140.6 86.5 140.1 86.1 140.8 C85.7 141.5 85 142.2 84.3 142.6 C83.6 143.1 84.5 143.2 81.8 143.3 C79 143.4 70.5 143.4 67.8 143.3 C65 143.2 66 143.1 65.3 142.6 C64.6 142.2 63.9 141.5 63.4 140.8 C63 140.1 62.9 140.6 62.8 138.3 C62.7 136 62.8 130.9 62.8 127.2 C62.8 123.5 62.8 119.7 62.8 116 C62.8 112.3 62.8 108.6 62.8 104.9 C62.8 101.2 62.8 97.5 62.8 93.7 C62.8 90 62.8 86.3 62.8 82.6 C62.8 78.9 62.8 75.2 62.8 71.5 C62.8 67.7 62.7 62.6 62.8 60.3 C62.9 58 63 58.5 63.4 57.8 C63.9 57.1 64.6 56.4 65.3 56 C66 55.6 65 55.4 67.8 55.3 C70.5 55.2 79 55.2 81.8 55.3" fill="#1D2433" stroke="none"/><path d="M81.1 55.8 C83.8 55.9 82.6 56.1 83.3 56.5 C84 57 84.8 57.9 85.3 58.6 C85.8 59.4 86.1 58.6 86.2 60.9 C86.3 63.1 85.9 68.4 85.8 72.1 C85.8 75.8 85.9 79.4 85.9 83.1 C86 86.8 86.1 90.6 86.2 94.4 C86.2 98.1 86.1 102 86.1 105.7 C86 109.4 85.9 113.1 85.9 116.8 C85.8 120.5 86 124.3 86 128.1 C86 131.8 86 136.8 85.9 139 C85.8 141.3 85.6 140.9 85.2 141.7 C84.8 142.4 84.3 143.1 83.6 143.4 C83 143.8 84 143.9 81.2 144 C78.4 144.1 69.6 144.3 66.8 144.1 C64 144 65.1 143.6 64.4 143.1 C63.7 142.7 63.1 142.2 62.6 141.5 C62.2 140.8 61.9 141.1 61.8 138.8 C61.7 136.5 61.9 131.6 61.9 127.9 C62 124.2 62 120.4 62 116.7 C62.1 113 62 109.2 62 105.5 C62 101.8 61.9 98.3 61.9 94.6 C61.9 90.9 62.1 86.8 62.1 83.1 C62.1 79.4 62 75.9 61.9 72.2 C61.9 68.5 61.8 63.4 62 61.1 C62.1 58.8 62.2 59.1 62.6 58.3 C63.1 57.6 63.8 57.1 64.5 56.7 C65.3 56.3 64.3 56.2 67.1 56.1 C69.9 55.9 78.4 55.7 81.1 55.8" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M173.1 57 C175.8 57.1 174.8 57.2 175.6 57.6 C176.3 58.1 177 58.7 177.4 59.5 C177.8 60.2 177.9 59.7 178.1 62 C178.2 64.2 178.1 69.4 178.1 73.1 C178.1 76.8 178.1 80.5 178.1 84.3 C178.1 88 178.1 91.7 178.1 95.4 C178.1 99.1 178.1 102.8 178.1 106.5 C178.1 110.3 178.1 114 178.1 117.7 C178.1 121.4 178.1 125.1 178.1 128.8 C178.1 132.5 178.2 137.7 178.1 140 C177.9 142.2 177.8 141.7 177.4 142.5 C177 143.2 176.3 143.9 175.6 144.3 C174.8 144.7 175.8 144.9 173.1 145 C170.3 145.1 161.8 145.1 159.1 145 C156.3 144.9 157.3 144.7 156.6 144.3 C155.8 143.9 155.1 143.2 154.7 142.5 C154.3 141.7 154.2 142.2 154.1 140 C153.9 137.7 154.1 132.5 154.1 128.8 C154.1 125.1 154.1 121.4 154.1 117.7 C154.1 114 154.1 110.3 154.1 106.5 C154.1 102.8 154.1 99.1 154.1 95.4 C154.1 91.7 154.1 88 154.1 84.3 C154.1 80.5 154.1 76.8 154.1 73.1 C154.1 69.4 153.9 64.2 154.1 62 C154.2 59.7 154.3 60.2 154.7 59.5 C155.1 58.7 155.8 58.1 156.6 57.6 C157.3 57.2 156.3 57.1 159.1 57 C161.8 56.9 170.3 56.9 173.1 57" fill="#1D2433" stroke="none"/><path d="M173.1 55.9 C175.9 56 174.6 56.3 175.3 56.7 C176 57.1 177 57.6 177.4 58.3 C177.8 59 177.8 58.5 178 60.8 C178.1 63.1 178.2 68.5 178.2 72.2 C178.1 76 177.9 79.5 177.9 83.2 C177.9 86.9 178.1 90.8 178.2 94.5 C178.2 98.3 178 102 178 105.7 C178 109.4 178 113 178 116.7 C178 120.4 178 124.1 178 127.8 C178 131.6 178 136.9 177.9 139.2 C177.8 141.4 177.8 140.7 177.4 141.4 C177 142.1 176.2 142.9 175.5 143.3 C174.8 143.7 175.9 143.9 173.2 144 C170.4 144.1 161.8 144 159.1 143.8 C156.3 143.7 157.3 143.6 156.5 143.2 C155.8 142.8 155.1 142.2 154.7 141.4 C154.3 140.7 154.3 141.1 154.2 138.8 C154.1 136.6 154.1 131.4 154 127.7 C154 124 153.9 120.3 153.8 116.6 C153.8 112.9 153.8 109.1 153.8 105.4 C153.8 101.7 153.9 98.3 153.9 94.6 C154 90.9 154.1 87 154.2 83.3 C154.2 79.6 154.2 76 154.2 72.3 C154.2 68.6 154.1 63.2 154.2 60.8 C154.3 58.5 154.4 59 154.7 58.3 C155.1 57.6 155.8 57 156.5 56.7 C157.2 56.3 156.1 56.3 158.9 56.2 C161.6 56 170.4 55.8 173.1 55.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.1 72.1 C58.1 72.2 57.6 72.2 58.2 72.5 C58.8 72.8 59.3 73.3 59.6 73.9 C59.9 74.4 60 73.4 60.1 75.8 C60.2 78.2 60.1 84.2 60.1 88.2 C60.1 92.2 60 96 59.9 100 C59.9 104 59.8 108.1 59.8 112 C59.9 116 60.3 121.5 60.2 123.8 C60.1 126.2 59.8 125.4 59.4 126 C59.1 126.6 58.7 127.3 58.1 127.6 C57.6 128 58 128.1 56 128.1 C54 128.2 48.1 128 46 127.9 C44 127.8 44.5 127.9 43.9 127.6 C43.3 127.3 42.9 126.6 42.5 126 C42.2 125.5 41.9 126.5 41.8 124.2 C41.7 121.8 41.9 115.9 42 111.8 C42.1 107.8 42.2 104 42.2 100 C42.2 96 42.1 91.9 42.1 87.9 C42.1 83.9 42.1 78.2 42.1 75.9 C42.2 73.6 42.2 74.6 42.6 74.1 C42.9 73.5 43.6 73 44.2 72.6 C44.7 72.3 44 72.2 46 72.1 C48 72 54.1 72 56.1 72.1" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M194 72 C195.9 72.1 195.3 72 195.8 72.3 C196.4 72.7 196.9 73.6 197.3 74.2 C197.6 74.8 197.7 73.7 197.9 76 C198 78.3 198.1 83.9 198.1 87.8 C198.1 91.8 197.9 95.9 197.9 99.9 C197.9 103.9 198 108.1 198 112.1 C198 116.1 198.2 121.5 198.1 123.8 C198 126.1 197.7 125.4 197.4 126 C197.1 126.5 196.7 127 196.1 127.3 C195.6 127.6 196.2 127.9 194.2 128 C192.1 128.1 185.8 127.9 183.8 127.8 C181.8 127.7 182.6 127.6 182.1 127.3 C181.5 127 180.9 126.5 180.5 126 C180.2 125.4 180.1 126.3 180 124 C179.9 121.7 180 116 180 112 C180 108 179.8 104 179.9 100 C179.9 96.1 180 92.2 180 88.2 C180 84.2 179.8 78.6 179.9 76.2 C179.9 73.8 180.1 74.5 180.5 73.9 C180.9 73.3 181.5 72.8 182.1 72.4 C182.7 72.1 182.1 72.1 184.1 72 C186 71.9 192 72 194 72" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M120.6 77.8 C120.6 75 120.7 66.9 120.7 61.3 C120.7 55.8 120.7 50.3 120.7 44.7 C120.6 39.1 120.3 30.6 120.3 27.8" fill="none" stroke="#15924B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M129 44.2 L124.3 35.9 L120.4 28.1 L115.8 36 L111.3 44" fill="none" stroke="#15924B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><div>
 <p class="tip"><span>Tip to draw better</span>Thick lines look heavy and thin lines look light.</p>
 <p><b>New in your library:</b> Dumbbell. Use it for training, strength or effort.</p>
-<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button>
+<p class="swipe-hint js-only">Swipe left for the next lesson, right for the previous one.</p></div></section>
+<nav aria-label="Lessons"><a class="previous" href="88.html">‹ Previous</a><a class="all" href="../index.html">All lessons</a><a class="following" href="90.html">Next ›</a></nav>
 </main><script>const lessonNumber = document.body.dataset.lesson;
 const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
 
@@ -104,5 +115,33 @@ if (localStorage.getItem(DONE_KEY)) showDone();
 done.addEventListener("click", () => {
   localStorage.setItem(DONE_KEY, "yes");
   showDone();
+});
+
+const EDGE = 24; // The phone uses swipes from the screen edge for its own back gesture.
+const SHORTEST_SWIPE = 60;
+let swipeStart = null;
+
+function canSwipeFrom(event) {
+  const { clientX } = event.touches[0];
+  const zoomed = window.visualViewport?.scale > 1.05;
+  const timerRuns = document.querySelector("[data-running]");
+  return event.touches.length === 1 && !zoomed && !timerRuns && clientX > EDGE && clientX < innerWidth - EDGE;
+}
+
+function openNeighbour(direction) {
+  const link = document.querySelector(direction < 0 ? "nav .following" : "nav .previous");
+  if (link) location.href = link.href;
+}
+
+document.addEventListener("touchstart", (event) => {
+  swipeStart = canSwipeFrom(event) ? event.touches[0] : null;
+}, { passive: true });
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const across = event.changedTouches[0].clientX - swipeStart.clientX;
+  const down = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(across) >= SHORTEST_SWIPE && Math.abs(across) > 2 * Math.abs(down)) openNeighbour(across);
 });
 </script></body></html>

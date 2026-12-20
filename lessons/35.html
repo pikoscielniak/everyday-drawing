@@ -45,6 +45,15 @@ main > h2 { margin-top: 36px; }
 .lessons .is-done::after { content: " ✓"; }
 .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .drawings figcaption { text-align: center; color: var(--ink); }
+[data-lesson] { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+[data-lesson] main { padding-bottom: 110px; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff;
+  border-top: 1px solid var(--line); padding: 8px max(12px, calc(50% - 460px)) calc(8px + env(safe-area-inset-bottom)); }
+nav a { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 4px; border-radius: 10px; }
+nav .all { color: var(--soft); }
+nav .following { background: var(--ink); color: #fff; }
+.swipe-hint { color: var(--soft); font-size: 16px; }
+@media (hover: hover) { .swipe-hint { display: none; } }
 @media (max-width: 760px) {
   .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
   .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
@@ -63,7 +72,9 @@ main > h2 { margin-top: 36px; }
 <section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Server"><path d="M172 28 C174.2 28.2 174.2 28.4 175.1 28.9 C176 29.4 176.8 30.1 177.3 30.9 C177.8 31.8 178.1 31 178.2 33.9 C178.2 36.7 177.9 43.5 177.9 48.1 C177.8 52.8 178.1 59 178 61.8 C177.9 64.6 177.7 64.1 177.2 65 C176.7 65.9 176 66.9 175.2 67.4 C174.3 67.9 174.4 67.9 172.1 68 C169.8 68.1 164.9 67.8 161.4 67.8 C158 67.8 154.7 67.8 151.3 67.8 C147.8 67.9 144.2 67.9 140.7 68 C137.2 68 133.7 68 130.3 68 C126.9 68 123.6 68 120.2 68 C116.7 68.1 113.2 68.1 109.7 68.1 C106.2 68.1 102.7 68.1 99.3 68.1 C95.8 68.1 92.3 68.1 88.8 68 C85.4 68 82.1 67.8 78.6 67.8 C75.1 67.8 70.1 68.1 67.8 68 C65.6 67.9 65.9 67.6 65.1 67.1 C64.3 66.6 63.5 66 63 65.2 C62.4 64.3 62.1 64.7 62 61.8 C61.9 58.9 62.2 52.5 62.2 47.8 C62.2 43.2 61.9 36.7 62 33.9 C62.1 31.1 62.3 31.8 62.8 31 C63.3 30.2 64.2 29.5 65.1 29 C65.9 28.5 65.7 28.1 67.9 27.9 C70.1 27.7 74.7 27.8 78.2 27.8 C81.7 27.8 85.5 27.8 88.9 27.9 C92.4 27.9 95.7 28.1 99.1 28.1 C102.6 28.2 106.1 28.1 109.5 28.1 C113 28.1 116.4 28.1 119.8 28.1 C123.3 28.1 126.8 28 130.3 27.9 C133.8 27.9 137.2 27.8 140.7 27.8 C144.1 27.9 147.6 28.1 151 28.1 C154.5 28.1 158.1 27.9 161.6 27.9 C165.1 27.9 169.7 27.8 172 28" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M171.9 77.9 C174.1 78.1 174 78.5 174.9 79 C175.8 79.5 176.8 80.1 177.3 80.9 C177.9 81.7 177.9 81.1 178.1 83.9 C178.2 86.8 178.1 93.2 178.1 97.9 C178.1 102.6 178.1 109.2 178 112 C177.8 114.8 177.7 114 177.2 114.8 C176.7 115.6 176 116.5 175.1 117.1 C174.3 117.6 174.2 118 171.9 118.1 C169.7 118.2 165.2 117.8 161.8 117.8 C158.3 117.8 154.7 118 151.2 118.1 C147.6 118.1 144.1 118.1 140.6 118.1 C137.2 118 133.9 117.8 130.4 117.8 C126.9 117.8 123.3 117.9 119.9 117.9 C116.4 117.9 113.2 117.9 109.7 118 C106.3 118 102.8 118 99.4 118 C95.9 118 92.3 117.9 88.8 117.8 C85.4 117.8 81.9 117.9 78.5 117.9 C75 117.9 70.3 118 68 117.9 C65.7 117.7 65.8 117.5 64.9 117 C64 116.5 63.1 115.9 62.6 115.1 C62.2 114.3 62.2 115 62.1 112.1 C62 109.3 62 102.7 62 98 C61.9 93.3 61.9 86.8 62 84 C62.1 81.1 62.2 81.7 62.7 80.9 C63.2 80.1 64.1 79.4 65 78.9 C65.9 78.5 66 78.2 68.2 78 C70.4 77.9 74.9 77.8 78.3 77.8 C81.8 77.8 85.4 77.8 88.9 77.8 C92.4 77.8 95.8 77.8 99.3 77.8 C102.8 77.8 106.3 77.9 109.7 77.9 C113.2 78 116.6 78 120 78 C123.5 78 126.8 77.9 130.2 77.9 C133.7 77.9 137.1 78 140.7 78.1 C144.2 78.1 147.8 78 151.3 78 C154.8 78 158.2 77.9 161.7 77.9 C165.1 77.9 169.7 77.7 171.9 77.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M171.9 128.1 C174.2 128.2 174.1 128.2 175 128.7 C175.9 129.2 176.8 130.3 177.2 131.1 C177.7 132 177.8 131.1 177.9 133.9 C178 136.7 177.8 143.4 177.8 148 C177.8 152.7 178 159 177.9 161.8 C177.8 164.6 177.9 163.9 177.4 164.8 C176.9 165.7 175.8 166.5 175 167 C174.1 167.5 174.4 167.7 172.2 167.8 C170 168 165.3 167.8 161.8 167.9 C158.3 167.9 154.7 168.1 151.2 168.1 C147.7 168.1 144.3 168.1 140.9 168.1 C137.5 168.1 134.1 168.1 130.6 168 C127.1 168 123.5 168.1 120 168.1 C116.5 168 112.9 167.9 109.4 167.9 C106 167.8 102.6 168 99.2 168 C95.8 168 92.4 167.8 89 167.8 C85.5 167.8 82 167.9 78.5 167.9 C75 167.9 70.3 168.1 68 168 C65.7 167.9 65.8 167.8 64.9 167.3 C64 166.8 63.2 165.9 62.8 165.1 C62.3 164.2 62.3 164.8 62.2 162 C62.1 159.2 62.2 152.9 62.2 148.2 C62.2 143.5 61.8 136.8 62 133.9 C62.1 131 62.4 131.7 62.9 130.8 C63.4 130 64.1 129.2 65 128.8 C65.8 128.3 65.8 128.1 68 128 C70.2 127.9 74.8 128.1 78.2 128 C81.7 128 85.2 127.9 88.7 127.9 C92.2 127.9 95.8 127.8 99.3 127.8 C102.7 127.8 106.1 127.8 109.5 127.9 C113 127.9 116.4 128 119.8 128.1 C123.3 128.1 127 128 130.5 128 C134 128 137.3 128.1 140.8 128.1 C144.2 128.1 147.9 127.9 151.4 127.9 C154.9 127.9 158.3 128.1 161.7 128.1 C165.1 128.2 169.7 128 171.9 128.1" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M109.8 48 C112.7 47.9 121.5 47.7 127.3 47.6 C133.1 47.5 138.9 47.5 144.7 47.6 C150.4 47.8 158.9 48.4 161.7 48.6" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M110.1 97.9 C113 98 121.6 98.3 127.3 98.4 C133.1 98.4 138.8 98.5 144.7 98.4 C150.5 98.3 159.3 97.9 162.2 97.8" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M110.3 147.6 C113.2 147.7 121.6 148.1 127.3 148.1 C133.1 148.2 139 148.1 144.7 148.1 C150.4 148.2 158.8 148.4 161.6 148.4" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="48" r="7" fill="#15924B" stroke="none"/><circle cx="82" cy="98" r="7" fill="#15924B" stroke="none"/><circle cx="82" cy="148" r="7" fill="#DC2F2F" stroke="none"/></svg></figure><div>
 <p class="tip"><span>Tip to draw better</span>Use the box above as a ruler for the box below.</p>
 <p><b>New in your library:</b> Server. Use it for a computer room, a backend or a service.</p>
-<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button>
+<p class="swipe-hint js-only">Swipe left for the next lesson, right for the previous one.</p></div></section>
+<nav aria-label="Lessons"><a class="previous" href="34.html">‹ Previous</a><a class="all" href="../index.html">All lessons</a><a class="following" href="36.html">Next ›</a></nav>
 </main><script>const lessonNumber = document.body.dataset.lesson;
 const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
 
@@ -104,5 +115,33 @@ if (localStorage.getItem(DONE_KEY)) showDone();
 done.addEventListener("click", () => {
   localStorage.setItem(DONE_KEY, "yes");
   showDone();
+});
+
+const EDGE = 24; // The phone uses swipes from the screen edge for its own back gesture.
+const SHORTEST_SWIPE = 60;
+let swipeStart = null;
+
+function canSwipeFrom(event) {
+  const { clientX } = event.touches[0];
+  const zoomed = window.visualViewport?.scale > 1.05;
+  const timerRuns = document.querySelector("[data-running]");
+  return event.touches.length === 1 && !zoomed && !timerRuns && clientX > EDGE && clientX < innerWidth - EDGE;
+}
+
+function openNeighbour(direction) {
+  const link = document.querySelector(direction < 0 ? "nav .following" : "nav .previous");
+  if (link) location.href = link.href;
+}
+
+document.addEventListener("touchstart", (event) => {
+  swipeStart = canSwipeFrom(event) ? event.touches[0] : null;
+}, { passive: true });
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const across = event.changedTouches[0].clientX - swipeStart.clientX;
+  const down = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(across) >= SHORTEST_SWIPE && Math.abs(across) > 2 * Math.abs(down)) openNeighbour(across);
 });
 </script></body></html>

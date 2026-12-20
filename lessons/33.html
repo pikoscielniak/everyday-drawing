@@ -45,6 +45,15 @@ main > h2 { margin-top: 36px; }
 .lessons .is-done::after { content: " ✓"; }
 .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .drawings figcaption { text-align: center; color: var(--ink); }
+[data-lesson] { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+[data-lesson] main { padding-bottom: 110px; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff;
+  border-top: 1px solid var(--line); padding: 8px max(12px, calc(50% - 460px)) calc(8px + env(safe-area-inset-bottom)); }
+nav a { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 4px; border-radius: 10px; }
+nav .all { color: var(--soft); }
+nav .following { background: var(--ink); color: #fff; }
+.swipe-hint { color: var(--soft); font-size: 16px; }
+@media (hover: hover) { .swipe-hint { display: none; } }
 @media (max-width: 760px) {
   .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
   .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
@@ -63,7 +72,9 @@ main > h2 { margin-top: 36px; }
 <section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Database"><path d="M67.6 48.8 C67.8 47.7 67.4 44.5 68.9 42.5 C70.3 40.5 72.9 38.4 76.4 36.7 C79.8 34.9 84.3 33.1 89.7 31.8 C95 30.4 101.7 29.2 108.4 28.7 C115.1 28.1 123 28.1 129.8 28.5 C136.6 28.9 143.6 30 149.2 31.2 C154.8 32.5 159.6 34.3 163.3 36 C167 37.8 169.8 39.8 171.4 41.9 C173.1 43.9 173.9 46.1 173.3 48.3 C172.7 50.4 170.9 52.6 167.8 54.5 C164.7 56.4 159.9 58.3 154.6 59.7 C149.3 61.1 142.5 62.2 135.9 62.8 C129.3 63.4 121.7 63.7 114.8 63.5 C107.9 63.3 100.5 62.7 94.3 61.7 C88.1 60.7 82 59.2 77.6 57.5 C73.2 55.9 69.7 53.7 67.7 51.6 C65.8 49.6 66.2 46.2 65.9 45.1" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M65.7 47.9 C65.9 52.3 66.6 65.3 66.8 74 C67.1 82.7 67.2 91.3 67.2 100 C67.2 108.7 67 117.3 66.8 126 C66.6 134.7 66.1 147.6 65.9 152" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M174.4 48.4 C174.3 52.6 173.9 65.4 173.7 74 C173.6 82.6 173.6 91.3 173.6 100 C173.6 108.7 173.7 117.3 173.7 126 C173.8 134.7 173.9 147.8 173.9 152.1" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M66.3 152 C68.9 154.1 73.1 161.5 82 164.5 C90.9 167.6 106.9 170.3 119.5 170.2 C132.2 170.2 148.6 167.5 157.8 164.4 C167 161.3 171.9 153.7 174.7 151.6" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M65.4 83.4 C68.2 85.6 73 93.2 82.2 96.1 C91.4 99.1 107.6 101.4 120.3 101.3 C133.1 101.2 149.7 98.5 158.7 95.5 C167.7 92.6 171.7 85.4 174.4 83.4" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 117.5 C68.6 119.5 72.5 126.6 81.4 129.7 C90.4 132.8 107.2 135.9 119.9 136 C132.7 136.1 149.2 133.3 158.1 130.4 C167 127.5 170.8 120.5 173.4 118.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="82" r="4.5" fill="#2563EB" stroke="none"/><circle cx="120" cy="82" r="4.5" fill="#2563EB" stroke="none"/><circle cx="134" cy="82" r="4.5" fill="#2563EB" stroke="none"/><circle cx="106" cy="118" r="4.5" fill="#2563EB" stroke="none"/><circle cx="120" cy="118" r="4.5" fill="#2563EB" stroke="none"/><circle cx="134" cy="118" r="4.5" fill="#2563EB" stroke="none"/><circle cx="106" cy="153" r="4.5" fill="#2563EB" stroke="none"/><circle cx="120" cy="153" r="4.5" fill="#2563EB" stroke="none"/><circle cx="134" cy="153" r="4.5" fill="#2563EB" stroke="none"/></svg></figure><div>
 <p class="tip"><span>Tip to draw better</span>Keep the ends of an oval round, never pointed.</p>
 <p><b>New in your library:</b> Database. Use it for data, a register or an archive.</p>
-<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button>
+<p class="swipe-hint js-only">Swipe left for the next lesson, right for the previous one.</p></div></section>
+<nav aria-label="Lessons"><a class="previous" href="32.html">‹ Previous</a><a class="all" href="../index.html">All lessons</a><a class="following" href="34.html">Next ›</a></nav>
 </main><script>const lessonNumber = document.body.dataset.lesson;
 const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
 
@@ -104,5 +115,33 @@ if (localStorage.getItem(DONE_KEY)) showDone();
 done.addEventListener("click", () => {
   localStorage.setItem(DONE_KEY, "yes");
   showDone();
+});
+
+const EDGE = 24; // The phone uses swipes from the screen edge for its own back gesture.
+const SHORTEST_SWIPE = 60;
+let swipeStart = null;
+
+function canSwipeFrom(event) {
+  const { clientX } = event.touches[0];
+  const zoomed = window.visualViewport?.scale > 1.05;
+  const timerRuns = document.querySelector("[data-running]");
+  return event.touches.length === 1 && !zoomed && !timerRuns && clientX > EDGE && clientX < innerWidth - EDGE;
+}
+
+function openNeighbour(direction) {
+  const link = document.querySelector(direction < 0 ? "nav .following" : "nav .previous");
+  if (link) location.href = link.href;
+}
+
+document.addEventListener("touchstart", (event) => {
+  swipeStart = canSwipeFrom(event) ? event.touches[0] : null;
+}, { passive: true });
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const across = event.changedTouches[0].clientX - swipeStart.clientX;
+  const down = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(across) >= SHORTEST_SWIPE && Math.abs(across) > 2 * Math.abs(down)) openNeighbour(across);
 });
 </script></body></html>

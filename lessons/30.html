@@ -45,6 +45,15 @@ main > h2 { margin-top: 36px; }
 .lessons .is-done::after { content: " ✓"; }
 .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .drawings figcaption { text-align: center; color: var(--ink); }
+[data-lesson] { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+[data-lesson] main { padding-bottom: 110px; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff;
+  border-top: 1px solid var(--line); padding: 8px max(12px, calc(50% - 460px)) calc(8px + env(safe-area-inset-bottom)); }
+nav a { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 4px; border-radius: 10px; }
+nav .all { color: var(--soft); }
+nav .following { background: var(--ink); color: #fff; }
+.swipe-hint { color: var(--soft); font-size: 16px; }
+@media (hover: hover) { .swipe-hint { display: none; } }
 @media (max-width: 760px) {
   .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
   .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
@@ -63,7 +72,9 @@ main > h2 { margin-top: 36px; }
 <section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Person walking"><path d="M145.2 38.4 C145.2 39.4 145.1 40.4 144.9 41.3 C144.8 42.3 144.5 43.2 144.1 44.1 C143.7 45 143.2 45.9 142.7 46.7 C142.2 47.5 141.5 48.3 140.8 49 C140.1 49.7 139.4 50.3 138.6 50.9 C137.8 51.4 136.9 51.9 136 52.3 C135.1 52.6 134.1 52.9 133.2 53.1 C132.2 53.3 131.2 53.4 130.2 53.4 C129.3 53.4 128.3 53.3 127.3 53.1 C126.3 52.9 125.4 52.6 124.5 52.3 C123.6 51.9 122.7 51.4 121.9 50.9 C121.1 50.3 120.3 49.7 119.6 49 C118.9 48.3 118.3 47.5 117.8 46.7 C117.2 45.9 116.7 45 116.4 44.1 C116 43.2 115.7 42.3 115.5 41.3 C115.3 40.4 115.2 39.4 115.2 38.4 C115.2 37.4 115.3 36.4 115.5 35.5 C115.7 34.5 116 33.6 116.4 32.7 C116.7 31.8 117.2 30.9 117.8 30.1 C118.3 29.2 118.9 28.5 119.6 27.8 C120.3 27.1 121.1 26.5 121.9 25.9 C122.7 25.4 123.6 24.9 124.5 24.5 C125.4 24.2 126.3 23.9 127.3 23.7 C128.3 23.5 129.3 23.4 130.2 23.4 C131.2 23.4 132.2 23.5 133.2 23.7 C134.1 23.9 135.1 24.2 136 24.5 C136.9 24.9 137.8 25.4 138.6 25.9 C139.4 26.5 140.1 27.1 140.8 27.8 C141.5 28.5 142.2 29.2 142.7 30.1 C143.2 30.9 143.7 31.8 144.1 32.7 C144.5 33.6 144.8 34.5 144.9 35.5 C145.1 36.4 145.2 37.4 145.2 38.4" fill="#FFFFFF" stroke="none"/><path d="M126.9 54 C125.8 53.6 122.1 52.7 120.3 51.3 C118.5 49.9 117 47.7 116.1 45.6 C115.3 43.5 115.1 41 115.2 38.8 C115.3 36.6 115.9 34.3 116.8 32.3 C117.8 30.2 119.2 28.2 120.9 26.7 C122.6 25.3 125 24 127.3 23.6 C129.5 23.1 132.2 23.4 134.4 24.1 C136.6 24.9 138.8 26.4 140.4 28 C142 29.6 143.3 31.8 144.1 33.9 C144.8 36.1 145.1 38.6 144.9 40.9 C144.6 43.1 143.6 45.5 142.4 47.4 C141.1 49.3 139.2 51 137.3 52.2 C135.3 53.4 132.9 54.3 130.6 54.5 C128.3 54.7 124.6 53.8 123.4 53.6" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M128.9 53.6 C128.9 54.4 128.8 56.7 128.7 58 C128.7 59.4 128.7 61.1 128.6 61.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M123.3 62.1 C124.2 62 126.8 61.9 128.6 61.9 C130.4 62 133.1 62.4 134 62.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M128.3 62.4 C128.2 65.1 128.1 73.1 127.8 78.5 C127.6 83.9 127.3 89.3 127 94.9 C126.7 100.4 126.2 109 126.1 111.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M124.2 111 C124.5 111 125.3 111.1 126 111.2 C126.7 111.3 127.8 111.6 128.1 111.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M123.5 111 L119 128.1 L113.6 144.6 L105.1 155.7 L96.5 166.7 L88.7 178.4 L94.2 177.9 L100.8 178" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M128.6 110.8 L135.1 127.7 L140.4 145 L141.2 158.3 L142.7 172.2 L145.3 185.9 L150.9 185.8 L156.8 186.4" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M123.1 61.6 L129.5 75.1 L134.9 88.5 L146.3 97.9 L156.8 106.3" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M134.1 61.9 L128.3 76 L123.2 89.8 L120.8 103.9 L119.5 118.3" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.3 70.2 C28.5 70.2 34.9 70.1 39.3 70.1 C43.7 70.1 48.2 70 52.7 70.1 C57.1 70.1 63.8 70.4 66.1 70.5" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 100.5 C20 100.5 27.7 100.6 32.7 100.6 C37.6 100.6 42.5 100.8 47.3 100.6 C52.1 100.5 59.1 99.9 61.5 99.7" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.5 129.4 C33.4 129.5 42 129.9 48 130 C54 130.2 63.3 130.2 66.3 130.3" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><div>
 <p class="tip"><span>Tip to draw better</span>Lean the body forward a little to show movement.</p>
 <p><b>New in your library:</b> Person walking. Use it for progress, a visit or a user journey.</p>
-<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button>
+<p class="swipe-hint js-only">Swipe left for the next lesson, right for the previous one.</p></div></section>
+<nav aria-label="Lessons"><a class="previous" href="29.html">‹ Previous</a><a class="all" href="../index.html">All lessons</a><a class="following" href="31.html">Next ›</a></nav>
 </main><script>const lessonNumber = document.body.dataset.lesson;
 const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
 
@@ -104,5 +115,33 @@ if (localStorage.getItem(DONE_KEY)) showDone();
 done.addEventListener("click", () => {
   localStorage.setItem(DONE_KEY, "yes");
   showDone();
+});
+
+const EDGE = 24; // The phone uses swipes from the screen edge for its own back gesture.
+const SHORTEST_SWIPE = 60;
+let swipeStart = null;
+
+function canSwipeFrom(event) {
+  const { clientX } = event.touches[0];
+  const zoomed = window.visualViewport?.scale > 1.05;
+  const timerRuns = document.querySelector("[data-running]");
+  return event.touches.length === 1 && !zoomed && !timerRuns && clientX > EDGE && clientX < innerWidth - EDGE;
+}
+
+function openNeighbour(direction) {
+  const link = document.querySelector(direction < 0 ? "nav .following" : "nav .previous");
+  if (link) location.href = link.href;
+}
+
+document.addEventListener("touchstart", (event) => {
+  swipeStart = canSwipeFrom(event) ? event.touches[0] : null;
+}, { passive: true });
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const across = event.changedTouches[0].clientX - swipeStart.clientX;
+  const down = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(across) >= SHORTEST_SWIPE && Math.abs(across) > 2 * Math.abs(down)) openNeighbour(across);
 });
 </script></body></html>

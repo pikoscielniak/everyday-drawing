@@ -45,6 +45,15 @@ main > h2 { margin-top: 36px; }
 .lessons .is-done::after { content: " ✓"; }
 .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .drawings figcaption { text-align: center; color: var(--ink); }
+[data-lesson] { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+[data-lesson] main { padding-bottom: 110px; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff;
+  border-top: 1px solid var(--line); padding: 8px max(12px, calc(50% - 460px)) calc(8px + env(safe-area-inset-bottom)); }
+nav a { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 4px; border-radius: 10px; }
+nav .all { color: var(--soft); }
+nav .following { background: var(--ink); color: #fff; }
+.swipe-hint { color: var(--soft); font-size: 16px; }
+@media (hover: hover) { .swipe-hint { display: none; } }
 @media (max-width: 760px) {
   .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
   .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
@@ -63,7 +72,9 @@ main > h2 { margin-top: 36px; }
 <section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plane"><path d="M27.4 92.6 C34.4 91.4 52.4 87 69.5 85.6 C86.6 84.1 111.2 83.7 129.7 83.8 C148.2 83.9 167.8 84.6 180.6 86.4 C193.3 88.1 200.4 91.2 206.3 94.2 C212.3 97.2 216.6 100.9 216.2 104.2 C215.8 107.5 213.2 111.6 203.8 114 C194.4 116.3 177 117.8 159.8 118.4 C142.5 119.1 118.6 119 100.3 117.9 C82 116.9 61.9 116.5 49.8 112.1 C37.8 107.7 31.7 94.9 28.1 91.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M29.5 91.8 L24.5 72.8 L18.4 54.2 L29 54.1 L39.4 54.4 L51 70.5 L62.3 87.1" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 104 L74 160 L98 160 L150 104 Z" fill="#FFFFFF" stroke="none"/><path d="M103.9 103.4 L93.1 122.2 L83.1 140.9 L74.5 159.9 L86 160.3 L98.1 160.2 L114.6 140.6 L131.9 121.9 L150.6 104.2 L134.7 104.1 L119.3 104.1 L103.8 103.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="98" r="4" fill="#2563EB" stroke="none"/><circle cx="106" cy="98" r="4" fill="#2563EB" stroke="none"/><circle cx="124" cy="98" r="4" fill="#2563EB" stroke="none"/><circle cx="142" cy="98" r="4" fill="#2563EB" stroke="none"/><circle cx="160" cy="98" r="4" fill="#2563EB" stroke="none"/><path d="M184 88.1 C183.6 89.8 177.8 96.3 181.8 98 C185.8 99.6 203.6 98.1 207.9 98.2" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><div>
 <p class="tip"><span>Tip to draw better</span>Draw a line through the middle first to show the direction.</p>
 <p><b>New in your library:</b> Plane. Use it for a flight, travel or a fast delivery.</p>
-<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button>
+<p class="swipe-hint js-only">Swipe left for the next lesson, right for the previous one.</p></div></section>
+<nav aria-label="Lessons"><a class="previous" href="81.html">‹ Previous</a><a class="all" href="../index.html">All lessons</a><a class="following" href="83.html">Next ›</a></nav>
 </main><script>const lessonNumber = document.body.dataset.lesson;
 const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
 
@@ -104,5 +115,33 @@ if (localStorage.getItem(DONE_KEY)) showDone();
 done.addEventListener("click", () => {
   localStorage.setItem(DONE_KEY, "yes");
   showDone();
+});
+
+const EDGE = 24; // The phone uses swipes from the screen edge for its own back gesture.
+const SHORTEST_SWIPE = 60;
+let swipeStart = null;
+
+function canSwipeFrom(event) {
+  const { clientX } = event.touches[0];
+  const zoomed = window.visualViewport?.scale > 1.05;
+  const timerRuns = document.querySelector("[data-running]");
+  return event.touches.length === 1 && !zoomed && !timerRuns && clientX > EDGE && clientX < innerWidth - EDGE;
+}
+
+function openNeighbour(direction) {
+  const link = document.querySelector(direction < 0 ? "nav .following" : "nav .previous");
+  if (link) location.href = link.href;
+}
+
+document.addEventListener("touchstart", (event) => {
+  swipeStart = canSwipeFrom(event) ? event.touches[0] : null;
+}, { passive: true });
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const across = event.changedTouches[0].clientX - swipeStart.clientX;
+  const down = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(across) >= SHORTEST_SWIPE && Math.abs(across) > 2 * Math.abs(down)) openNeighbour(across);
 });
 </script></body></html>

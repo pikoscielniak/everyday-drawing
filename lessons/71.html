@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 71: Open book</title><style>:root { --ink: #1D2433; --soft: #5B6475; --line: #E1E5EC; --blue: #2563EB; --green: #15924B; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 19px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 20px 20px 60px; }
+svg { display: block; width: 100%; height: auto; }
+figure { margin: 0; }
+html:not(.js) .js-only { display: none; }
+.where { color: var(--soft); font-size: 16px; margin: 0 0 18px; }
+.where a { color: var(--ink); font-weight: 700; text-decoration: none; margin-right: 12px; }
+section { border-top: 4px solid var(--ink); padding: 18px 0 44px; }
+header span { color: var(--soft); font-weight: 600; }
+h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.15; margin: 2px 0 18px; }
+h2 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+.do { margin: 0 0 18px; padding-left: 30px; font-size: 21px; }
+.do li { margin-bottom: 10px; padding-left: 6px; }
+.do li::marker { font-weight: 800; }
+.exercise { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; margin-bottom: 8px; }
+.exercise figure { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+figcaption { color: var(--soft); font-size: 15px; }
+.steps { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.steps li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 12px; }
+.steps p { margin: 6px 0 0; font-size: 17px; line-height: 1.35; }
+.steps b { margin-right: 8px; }
+.pictures-hidden .steps { visibility: hidden; }
+button { font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; padding: 14px 22px; border-radius: 10px; border: 2px solid var(--ink);
+  background: #fff; color: var(--ink); cursor: pointer; margin: 0 10px 10px 0; }
+button.timer, button.done { background: var(--ink); color: #fff; }
+button.finished { background: var(--green); border-color: var(--green); }
+.end { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: center; }
+.end p { margin: 0 0 12px; }
+.steps.count-3 { grid-template-columns: repeat(3, 1fr); }
+.steps.wide { grid-template-columns: repeat(2, 1fr); }
+.tip { border-left: 6px solid var(--green); padding: 4px 0 4px 18px; font-size: 26px; font-weight: 700; line-height: 1.25; }
+.tip span { display: block; color: var(--green); font-size: 16px; margin-bottom: 4px; }
+.end h2 { margin-top: 24px; }
+.next { display: inline-block; background: var(--ink); color: #fff; font-size: 26px; font-weight: 700; text-decoration: none;
+  padding: 20px 36px; border-radius: 12px; margin: 8px 0; }
+main > h2 { margin-top: 36px; }
+.lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.lessons a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 17px; }
+.lessons b { display: inline-block; min-width: 30px; }
+.lessons .is-done { border-color: var(--green); color: var(--green); }
+.lessons .is-done::after { content: " ✓"; }
+.drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.drawings figcaption { text-align: center; color: var(--ink); }
+@media (max-width: 760px) {
+  .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
+  .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
+  .steps.wide { grid-template-columns: 1fr; }
+  .tip { font-size: 22px; }
+  .end figure { max-width: 220px; }
+}
+</style>
+<script>document.documentElement.classList.add("js")</script></head>
+<body data-lesson="71"><main>
+<p class="where"><a href="../index.html">Everyday Drawing</a> Lesson 71 of 96</p>
+<section><header><span>First 3 minutes</span><h1>Birds</h1></header>
+<div class="exercise"><ol class='do'><li>Draw 15 birds. Each one is two curves that meet in the middle.</li><li>Draw big birds at the bottom and small ones at the top.</li><li>Make both wings the same.</li></ol><figure><svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example sheet"><path d="M38.3 53.9 C39.9 52.7 43.8 46.1 47.5 46.4 C51.2 46.8 56.1 55.8 60.3 55.8 C64.6 55.8 69.7 46.8 73.1 46.6 C76.5 46.5 79.4 53.5 80.7 54.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M111.1 69.2 C112.4 67.6 115.4 59.9 119 59.9 C122.6 59.9 128.2 69.3 132.5 69.3 C136.9 69.3 141.8 59.9 145.1 59.8 C148.5 59.6 151.4 66.9 152.6 68.3" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M183.5 54.6 C184.8 53.2 187.8 46.1 191.1 46.5 C194.5 46.8 199.5 56.5 203.6 56.5 C207.8 56.4 212.5 46.6 216.1 46.3 C219.7 46 223.6 53.4 225.1 54.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M254.8 68.3 C256.3 67 259.8 60 263.3 60.3 C266.9 60.7 271.9 70.4 276 70.4 C280.2 70.4 284.7 60.9 288.3 60.5 C291.8 60.1 295.8 66.9 297.4 68.2" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M327.1 54.9 C328.6 53.5 332.5 46.3 335.9 46.5 C339.4 46.6 343.8 55.8 347.9 55.8 C352 55.7 357.3 46.1 360.8 46 C364.3 45.8 367.6 53.4 369 54.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M398.3 69.1 C399.9 67.6 404.2 60.1 407.8 60.2 C411.4 60.2 415.9 69.5 420 69.4 C424.1 69.4 429 60.1 432.4 59.9 C435.8 59.8 439.3 66.9 440.7 68.3" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36.7 132.4 C38.7 130.3 44 119.8 49 120.1 C54 120.4 60.6 134.2 66.7 134.1 C72.8 134 80.7 119.8 85.7 119.4 C90.7 119.1 94.8 129.9 96.7 132" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M123.4 145.7 C125.4 143.6 130.7 133 135.8 133.4 C140.8 133.9 147.8 148.4 153.8 148.6 C159.7 148.8 166.6 135.1 171.5 134.6 C176.4 134.1 181.2 143.8 183.2 145.6" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M209.4 131.5 C211.5 129.6 217.1 119.4 222.2 119.8 C227.3 120.1 234.1 133.8 239.9 133.8 C245.8 133.9 252.4 120.4 257.3 120 C262.3 119.7 267.4 129.8 269.5 131.8" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M296.1 146.6 C298.1 144.5 303 133.9 308 134.1 C313 134.3 320.1 147.9 326.1 147.8 C332.1 147.7 338.7 133.6 343.8 133.4 C348.9 133.2 354.7 144.5 356.8 146.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M383.2 131.5 C385.1 129.7 390.2 120 395.1 120.4 C399.9 120.8 406.3 133.9 412.2 133.8 C418 133.8 425.1 120.4 430.2 120.2 C435.4 120 440.9 130.5 443 132.6" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 209 C38.9 206.3 46.2 192.4 53.3 192.9 C60.4 193.4 70.2 211.8 78.5 211.9 C86.8 211.9 96 193.5 102.9 193.1 C109.8 192.7 116.9 206.8 119.7 209.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M143.5 223.5 C146.3 220.8 153.4 206.4 160.4 206.9 C167.4 207.4 177.1 226.6 185.6 226.6 C194.2 226.6 204.3 207.1 211.5 206.6 C218.6 206 225.6 220.5 228.5 223.3" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M252.4 209.6 C255.2 206.7 262.5 191.3 269.3 191.7 C276.2 192.2 285.2 212.2 293.4 212.4 C301.6 212.6 311.5 193.5 318.5 193 C325.5 192.5 332.6 206.7 335.4 209.4" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M360.4 223.1 C363 220.3 369.2 205.5 376.2 206 C383.1 206.5 393.5 226 401.9 226.1 C410.3 226.1 419.6 206.9 426.5 206.4 C433.4 205.8 440.6 220 443.4 222.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Your sheet looks like this.</figcaption></figure></div>
+<button class='timer js-only' data-minutes='3'>Start 3 minutes</button></section>
+<section><header><span>Next 4 minutes</span><h1>Draw: Open book</h1></header><ol class='steps count-4'><li><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 1"><path d="M120.4 62.3 C120.4 66.5 120.3 79 120.3 87.5 C120.4 96 120.5 104.5 120.5 113 C120.5 121.5 120.5 130 120.3 138.5 C120.2 147 119.6 159.6 119.5 163.8" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>1</b>Draw a line in the middle: the spine.</p></li><li><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 2"><path d="M120.4 62.3 C120.4 66.5 120.3 79 120.3 87.5 C120.4 96 120.5 104.5 120.5 113 C120.5 121.5 120.5 130 120.3 138.5 C120.2 147 119.6 159.6 119.5 163.8" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M119.7 62.1 C115.8 59.4 105.7 49.2 96.4 46.2 C87.2 43.2 74.8 42.6 64.1 44.3 C53.4 45.9 37.7 54.3 32.4 56.3" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 56 C32.1 60 32.2 72.3 32.3 80.5 C32.4 88.7 32.4 96.8 32.4 105 C32.4 113.2 32.4 121.4 32.3 129.5 C32.2 137.6 31.9 149.7 31.8 153.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.5 154.7 C37.8 153 54 145.9 64.4 144.4 C74.9 142.9 86 142.3 95.3 145.6 C104.7 148.9 116.4 161.1 120.6 164.2" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>2</b>Draw the left page with two curves.</p></li><li><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 3"><path d="M120.4 62.3 C120.4 66.5 120.3 79 120.3 87.5 C120.4 96 120.5 104.5 120.5 113 C120.5 121.5 120.5 130 120.3 138.5 C120.2 147 119.6 159.6 119.5 163.8" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M119.7 62.1 C115.8 59.4 105.7 49.2 96.4 46.2 C87.2 43.2 74.8 42.6 64.1 44.3 C53.4 45.9 37.7 54.3 32.4 56.3" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 56 C32.1 60 32.2 72.3 32.3 80.5 C32.4 88.7 32.4 96.8 32.4 105 C32.4 113.2 32.4 121.4 32.3 129.5 C32.2 137.6 31.9 149.7 31.8 153.7" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.5 154.7 C37.8 153 54 145.9 64.4 144.4 C74.9 142.9 86 142.3 95.3 145.6 C104.7 148.9 116.4 161.1 120.6 164.2" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M119.6 62.5 C123.6 59.8 134 49.7 143.5 46.6 C153 43.6 166 42.7 176.7 44.1 C187.3 45.6 202.2 53.6 207.3 55.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M208.2 56.3 C208.1 60.3 207.7 72.4 207.5 80.5 C207.4 88.6 207.3 96.8 207.3 105 C207.3 113.2 207.5 121.4 207.5 129.5 C207.6 137.6 207.7 149.7 207.7 153.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M207.5 154 C202.2 152.4 186.6 145.8 176.1 144.4 C165.6 142.9 153.9 142.1 144.6 145.4 C135.2 148.7 124.2 160.9 120.1 164" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>3</b>Draw the right page, like in a mirror.</p></li><li><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 4"><path d="M120.4 62.3 C120.4 66.5 120.3 79 120.3 87.5 C120.4 96 120.5 104.5 120.5 113 C120.5 121.5 120.5 130 120.3 138.5 C120.2 147 119.6 159.6 119.5 163.8" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M119.7 62.1 C115.8 59.4 105.7 49.2 96.4 46.2 C87.2 43.2 74.8 42.6 64.1 44.3 C53.4 45.9 37.7 54.3 32.4 56.3" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 56 C32.1 60 32.2 72.3 32.3 80.5 C32.4 88.7 32.4 96.8 32.4 105 C32.4 113.2 32.4 121.4 32.3 129.5 C32.2 137.6 31.9 149.7 31.8 153.7" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.5 154.7 C37.8 153 54 145.9 64.4 144.4 C74.9 142.9 86 142.3 95.3 145.6 C104.7 148.9 116.4 161.1 120.6 164.2" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M119.6 62.5 C123.6 59.8 134 49.7 143.5 46.6 C153 43.6 166 42.7 176.7 44.1 C187.3 45.6 202.2 53.6 207.3 55.5" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M208.2 56.3 C208.1 60.3 207.7 72.4 207.5 80.5 C207.4 88.6 207.3 96.8 207.3 105 C207.3 113.2 207.5 121.4 207.5 129.5 C207.6 137.6 207.7 149.7 207.7 153.7" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M207.5 154 C202.2 152.4 186.6 145.8 176.1 144.4 C165.6 142.9 153.9 142.1 144.6 145.4 C135.2 148.7 124.2 160.9 120.1 164" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50.4 78.6 C54.3 77.7 65.2 73.2 73.8 73.4 C82.4 73.5 97.1 78.6 101.8 79.7" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M49.7 97.7 C53.7 96.9 64.8 92.6 73.5 92.9 C82.3 93.2 97.3 98.4 102.1 99.5" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 118.3 C54.1 117.4 65.9 112.3 74.7 112.5 C83.4 112.7 97.9 118.2 102.6 119.4" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M137.4 98 C141.5 97.1 153 92.7 161.9 92.9 C170.7 93.2 185.8 98.5 190.6 99.6" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M138 118 C142.1 117.2 154.1 112.6 162.7 112.9 C171.3 113.3 185.1 118.8 189.6 120" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 46 L176 78 L183 70 L190 78 L190 50 Z" fill="#DC2F2F" stroke="none"/><path d="M176.1 46.3 L176.6 62 L176.6 78.4 L179.4 73.9 L182.9 69.8 L186.4 74 L190.6 78 L189.6 64 L189.8 49.4" fill="none" stroke="#DC2F2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>4</b>Add blue text and a red bookmark.</p></li></ol><ol class='do'><li>Draw it 3 times. Follow the pictures.</li><li>Hide the pictures. Draw it 2 times from memory.</li><li>Show the pictures. Compare and fix one thing.</li></ol><button class='hide js-only'>Hide the pictures</button><button class='timer js-only' data-minutes='4'>Start 4 minutes</button></section>
+<section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Open book"><path d="M120.4 62.3 C120.4 66.5 120.3 79 120.3 87.5 C120.4 96 120.5 104.5 120.5 113 C120.5 121.5 120.5 130 120.3 138.5 C120.2 147 119.6 159.6 119.5 163.8" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M119.7 62.1 C115.8 59.4 105.7 49.2 96.4 46.2 C87.2 43.2 74.8 42.6 64.1 44.3 C53.4 45.9 37.7 54.3 32.4 56.3" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 56 C32.1 60 32.2 72.3 32.3 80.5 C32.4 88.7 32.4 96.8 32.4 105 C32.4 113.2 32.4 121.4 32.3 129.5 C32.2 137.6 31.9 149.7 31.8 153.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.5 154.7 C37.8 153 54 145.9 64.4 144.4 C74.9 142.9 86 142.3 95.3 145.6 C104.7 148.9 116.4 161.1 120.6 164.2" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M119.6 62.5 C123.6 59.8 134 49.7 143.5 46.6 C153 43.6 166 42.7 176.7 44.1 C187.3 45.6 202.2 53.6 207.3 55.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M208.2 56.3 C208.1 60.3 207.7 72.4 207.5 80.5 C207.4 88.6 207.3 96.8 207.3 105 C207.3 113.2 207.5 121.4 207.5 129.5 C207.6 137.6 207.7 149.7 207.7 153.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M207.5 154 C202.2 152.4 186.6 145.8 176.1 144.4 C165.6 142.9 153.9 142.1 144.6 145.4 C135.2 148.7 124.2 160.9 120.1 164" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50.4 78.6 C54.3 77.7 65.2 73.2 73.8 73.4 C82.4 73.5 97.1 78.6 101.8 79.7" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M49.7 97.7 C53.7 96.9 64.8 92.6 73.5 92.9 C82.3 93.2 97.3 98.4 102.1 99.5" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 118.3 C54.1 117.4 65.9 112.3 74.7 112.5 C83.4 112.7 97.9 118.2 102.6 119.4" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M137.4 98 C141.5 97.1 153 92.7 161.9 92.9 C170.7 93.2 185.8 98.5 190.6 99.6" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M138 118 C142.1 117.2 154.1 112.6 162.7 112.9 C171.3 113.3 185.1 118.8 189.6 120" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 46 L176 78 L183 70 L190 78 L190 50 Z" fill="#DC2F2F" stroke="none"/><path d="M176.1 46.3 L176.6 62 L176.6 78.4 L179.4 73.9 L182.9 69.8 L186.4 74 L190.6 78 L189.6 64 L189.8 49.4" fill="none" stroke="#DC2F2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><div>
+<p class="tip"><span>Tip to draw better</span>Start both pages from the same middle line.</p>
+<p><b>New in your library:</b> Open book. Use it for knowledge, learning or a manual.</p>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+</main><script>const lessonNumber = document.body.dataset.lesson;
+const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
+
+function clock(seconds) {
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+}
+
+document.querySelectorAll(".timer").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (button.dataset.running) return;
+    button.dataset.running = "yes";
+    button.classList.remove("finished");
+    const end = Date.now() + button.dataset.minutes * 60000;
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      button.textContent = left ? clock(left) : "Time is up. Go on.";
+      if (left) return setTimeout(tick, 250);
+      button.classList.add("finished");
+      delete button.dataset.running;
+    };
+    tick();
+  });
+});
+
+// Mini notes have no pictures to hide.
+const hide = document.querySelector(".hide");
+hide?.addEventListener("click", () => {
+  const hidden = hide.closest("section").classList.toggle("pictures-hidden");
+  hide.textContent = hidden ? "Show the pictures" : "Hide the pictures";
+});
+
+const done = document.querySelector(".done");
+function showDone() {
+  done.textContent = "Done. See you next time!";
+  done.classList.add("finished");
+}
+if (localStorage.getItem(DONE_KEY)) showDone();
+done.addEventListener("click", () => {
+  localStorage.setItem(DONE_KEY, "yes");
+  showDone();
+});
+</script></body></html>

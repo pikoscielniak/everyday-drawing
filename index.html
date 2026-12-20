@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyday Drawing</title><style>:root { --ink: #1D2433; --soft: #5B6475; --line: #E1E5EC; --blue: #2563EB; --green: #15924B; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 19px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 20px 20px 60px; }
+svg { display: block; width: 100%; height: auto; }
+figure { margin: 0; }
+html:not(.js) .js-only { display: none; }
+.where { color: var(--soft); font-size: 16px; margin: 0 0 18px; }
+.where a { color: var(--ink); font-weight: 700; text-decoration: none; margin-right: 12px; }
+section { border-top: 4px solid var(--ink); padding: 18px 0 44px; }
+header span { color: var(--soft); font-weight: 600; }
+h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.15; margin: 2px 0 18px; }
+h2 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+.do { margin: 0 0 18px; padding-left: 30px; font-size: 21px; }
+.do li { margin-bottom: 10px; padding-left: 6px; }
+.do li::marker { font-weight: 800; }
+.exercise { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; margin-bottom: 8px; }
+.exercise figure { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+figcaption { color: var(--soft); font-size: 15px; }
+.steps { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.steps li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 12px; }
+.steps p { margin: 6px 0 0; font-size: 17px; line-height: 1.35; }
+.steps b { margin-right: 8px; }
+.pictures-hidden .steps { visibility: hidden; }
+button { font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; padding: 14px 22px; border-radius: 10px; border: 2px solid var(--ink);
+  background: #fff; color: var(--ink); cursor: pointer; margin: 0 10px 10px 0; }
+button.timer, button.done { background: var(--ink); color: #fff; }
+button.finished { background: var(--green); border-color: var(--green); }
+.end { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: center; }
+.end p { margin: 0 0 12px; }
+.steps.count-3 { grid-template-columns: repeat(3, 1fr); }
+.steps.wide { grid-template-columns: repeat(2, 1fr); }
+.tip { border-left: 6px solid var(--green); padding: 4px 0 4px 18px; font-size: 26px; font-weight: 700; line-height: 1.25; }
+.tip span { display: block; color: var(--green); font-size: 16px; margin-bottom: 4px; }
+.end h2 { margin-top: 24px; }
+.next { display: inline-block; background: var(--ink); color: #fff; font-size: 26px; font-weight: 700; text-decoration: none;
+  padding: 20px 36px; border-radius: 12px; margin: 8px 0; }
+main > h2 { margin-top: 36px; }
+.lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.lessons a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 17px; }
+.lessons b { display: inline-block; min-width: 30px; }
+.lessons .is-done { border-color: var(--green); color: var(--green); }
+.lessons .is-done::after { content: " ✓"; }
+.drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.drawings figcaption { text-align: center; color: var(--ink); }
+@media (max-width: 760px) {
+  .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
+  .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
+  .steps.wide { grid-template-columns: 1fr; }
+  .tip { font-size: 22px; }
+  .end figure { max-width: 220px; }
+}
+</style>
+<script>document.documentElement.classList.add("js")</script></head>
+<body data-total="96"><main>
+<h1>Everyday Drawing</h1>
+<p>Take paper and a black pen. Add a green, a red and a blue one if you have them. A lesson takes 7 or 8 minutes.</p>
+<a class="next" href="lessons/01.html">Start lesson 1</a>
+<p class="progress js-only"></p>
+<p><a href="library.html">See all the drawings on one page</a></p>
+<h2>Your desk</h2><div class='lessons'><a href='lessons/01.html' data-number='1'><b>1</b>Document</a><a href='lessons/02.html' data-number='2'><b>2</b>Laptop</a><a href='lessons/03.html' data-number='3'><b>3</b>Calendar</a><a href='lessons/04.html' data-number='4'><b>4</b>Clock</a><a href='lessons/05.html' data-number='5'><b>5</b>Arrows</a><a href='lessons/06.html' data-number='6'><b>6</b>Envelope</a><a href='lessons/07.html' data-number='7'><b>7</b>Sticky note</a><a href='lessons/08.html' data-number='8'><b>8</b>My day at work</a><a href='lessons/09.html' data-number='9'><b>9</b>Phone</a><a href='lessons/10.html' data-number='10'><b>10</b>Folder</a><a href='lessons/11.html' data-number='11'><b>11</b>Magnifying glass</a><a href='lessons/12.html' data-number='12'><b>12</b>Checklist</a><a href='lessons/13.html' data-number='13'><b>13</b>Light bulb</a><a href='lessons/14.html' data-number='14'><b>14</b>Speech bubble</a><a href='lessons/15.html' data-number='15'><b>15</b>Pencil</a><a href='lessons/16.html' data-number='16'><b>16</b>From idea to plan</a></div><h2>People and meetings</h2><div class='lessons'><a href='lessons/17.html' data-number='17'><b>17</b>Face</a><a href='lessons/18.html' data-number='18'><b>18</b>Person</a><a href='lessons/19.html' data-number='19'><b>19</b>Presenter</a><a href='lessons/20.html' data-number='20'><b>20</b>Team</a><a href='lessons/21.html' data-number='21'><b>21</b>Conversation</a><a href='lessons/22.html' data-number='22'><b>22</b>Person at a desk</a><a href='lessons/23.html' data-number='23'><b>23</b>Success</a><a href='lessons/24.html' data-number='24'><b>24</b>Meeting</a><a href='lessons/25.html' data-number='25'><b>25</b>Whiteboard</a><a href='lessons/26.html' data-number='26'><b>26</b>Meeting table</a><a href='lessons/27.html' data-number='27'><b>27</b>Thumbs up</a><a href='lessons/28.html' data-number='28'><b>28</b>Question</a><a href='lessons/29.html' data-number='29'><b>29</b>Video call</a><a href='lessons/30.html' data-number='30'><b>30</b>Person walking</a><a href='lessons/31.html' data-number='31'><b>31</b>ID badge</a><a href='lessons/32.html' data-number='32'><b>32</b>Customer visit</a></div><h2>Software and money</h2><div class='lessons'><a href='lessons/33.html' data-number='33'><b>33</b>Database</a><a href='lessons/34.html' data-number='34'><b>34</b>Cloud</a><a href='lessons/35.html' data-number='35'><b>35</b>Server</a><a href='lessons/36.html' data-number='36'><b>36</b>Web page</a><a href='lessons/37.html' data-number='37'><b>37</b>Gear</a><a href='lessons/38.html' data-number='38'><b>38</b>Padlock</a><a href='lessons/39.html' data-number='39'><b>39</b>Bug</a><a href='lessons/40.html' data-number='40'><b>40</b>How the system works</a><a href='lessons/41.html' data-number='41'><b>41</b>Coins</a><a href='lessons/42.html' data-number='42'><b>42</b>Banknote</a><a href='lessons/43.html' data-number='43'><b>43</b>Invoice</a><a href='lessons/44.html' data-number='44'><b>44</b>Calculator</a><a href='lessons/45.html' data-number='45'><b>45</b>Bar chart</a><a href='lessons/46.html' data-number='46'><b>46</b>Pie chart</a><a href='lessons/47.html' data-number='47'><b>47</b>Bank</a><a href='lessons/48.html' data-number='48'><b>48</b>How we pay</a></div><h2>Ideas and plans</h2><div class='lessons'><a href='lessons/49.html' data-number='49'><b>49</b>Warning</a><a href='lessons/50.html' data-number='50'><b>50</b>Signpost</a><a href='lessons/51.html' data-number='51'><b>51</b>Target</a><a href='lessons/52.html' data-number='52'><b>52</b>Goal</a><a href='lessons/53.html' data-number='53'><b>53</b>Key</a><a href='lessons/54.html' data-number='54'><b>54</b>Puzzle</a><a href='lessons/55.html' data-number='55'><b>55</b>Scales</a><a href='lessons/56.html' data-number='56'><b>56</b>Should we do it?</a><a href='lessons/57.html' data-number='57'><b>57</b>Process</a><a href='lessons/58.html' data-number='58'><b>58</b>Cycle</a><a href='lessons/59.html' data-number='59'><b>59</b>Timeline</a><a href='lessons/60.html' data-number='60'><b>60</b>Funnel</a><a href='lessons/61.html' data-number='61'><b>61</b>Rocket</a><a href='lessons/62.html' data-number='62'><b>62</b>Bridge</a><a href='lessons/63.html' data-number='63'><b>63</b>Hourglass</a><a href='lessons/64.html' data-number='64'><b>64</b>Plan for the week</a></div><h2>Home and food</h2><div class='lessons'><a href='lessons/65.html' data-number='65'><b>65</b>House</a><a href='lessons/66.html' data-number='66'><b>66</b>Coffee mug</a><a href='lessons/67.html' data-number='67'><b>67</b>Tree</a><a href='lessons/68.html' data-number='68'><b>68</b>Weather</a><a href='lessons/69.html' data-number='69'><b>69</b>Car</a><a href='lessons/70.html' data-number='70'><b>70</b>Bicycle</a><a href='lessons/71.html' data-number='71'><b>71</b>Open book</a><a href='lessons/72.html' data-number='72'><b>72</b>My morning</a><a href='lessons/73.html' data-number='73'><b>73</b>Apple</a><a href='lessons/74.html' data-number='74'><b>74</b>Pizza</a><a href='lessons/75.html' data-number='75'><b>75</b>Shopping bag</a><a href='lessons/76.html' data-number='76'><b>76</b>Bed</a><a href='lessons/77.html' data-number='77'><b>77</b>Water bottle</a><a href='lessons/78.html' data-number='78'><b>78</b>Cooking pot</a><a href='lessons/79.html' data-number='79'><b>79</b>Cake</a><a href='lessons/80.html' data-number='80'><b>80</b>Shopping list</a></div><h2>Travel and free time</h2><div class='lessons'><a href='lessons/81.html' data-number='81'><b>81</b>Suitcase</a><a href='lessons/82.html' data-number='82'><b>82</b>Plane</a><a href='lessons/83.html' data-number='83'><b>83</b>Train</a><a href='lessons/84.html' data-number='84'><b>84</b>Tent</a><a href='lessons/85.html' data-number='85'><b>85</b>Map</a><a href='lessons/86.html' data-number='86'><b>86</b>Camera</a><a href='lessons/87.html' data-number='87'><b>87</b>Umbrella</a><a href='lessons/88.html' data-number='88'><b>88</b>Holiday plan</a><a href='lessons/89.html' data-number='89'><b>89</b>Dumbbell</a><a href='lessons/90.html' data-number='90'><b>90</b>Heart</a><a href='lessons/91.html' data-number='91'><b>91</b>Running shoe</a><a href='lessons/92.html' data-number='92'><b>92</b>Dog</a><a href='lessons/93.html' data-number='93'><b>93</b>Flower</a><a href='lessons/94.html' data-number='94'><b>94</b>Headphones</a><a href='lessons/95.html' data-number='95'><b>95</b>Gift</a><a href='lessons/96.html' data-number='96'><b>96</b>My week</a></div>
+</main><script>const total = Number(document.body.dataset.total);
+const isDone = (number) => localStorage.getItem("everyday-drawing-done-" + number) !== null;
+
+document.querySelectorAll("[data-number]").forEach((link) => {
+  link.classList.toggle("is-done", isDone(link.dataset.number));
+});
+
+const numbers = Array.from({ length: total }, (_, i) => i + 1);
+const upcoming = numbers.find((number) => !isDone(number));
+const next = document.querySelector(".next");
+if (upcoming) {
+  next.textContent = "Start lesson " + upcoming;
+  next.href = "lessons/" + String(upcoming).padStart(2, "0") + ".html";
+} else {
+  next.textContent = "All done. Open your library";
+  next.href = "library.html";
+}
+document.querySelector(".progress").textContent = numbers.filter(isDone).length + " of " + total + " lessons done";
+</script></body></html>

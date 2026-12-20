@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 54: Puzzle</title><style>:root { --ink: #1D2433; --soft: #5B6475; --line: #E1E5EC; --blue: #2563EB; --green: #15924B; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 19px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 20px 20px 60px; }
+svg { display: block; width: 100%; height: auto; }
+figure { margin: 0; }
+html:not(.js) .js-only { display: none; }
+.where { color: var(--soft); font-size: 16px; margin: 0 0 18px; }
+.where a { color: var(--ink); font-weight: 700; text-decoration: none; margin-right: 12px; }
+section { border-top: 4px solid var(--ink); padding: 18px 0 44px; }
+header span { color: var(--soft); font-weight: 600; }
+h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.15; margin: 2px 0 18px; }
+h2 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+.do { margin: 0 0 18px; padding-left: 30px; font-size: 21px; }
+.do li { margin-bottom: 10px; padding-left: 6px; }
+.do li::marker { font-weight: 800; }
+.exercise { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; margin-bottom: 8px; }
+.exercise figure { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+figcaption { color: var(--soft); font-size: 15px; }
+.steps { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.steps li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 12px; }
+.steps p { margin: 6px 0 0; font-size: 17px; line-height: 1.35; }
+.steps b { margin-right: 8px; }
+.pictures-hidden .steps { visibility: hidden; }
+button { font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; padding: 14px 22px; border-radius: 10px; border: 2px solid var(--ink);
+  background: #fff; color: var(--ink); cursor: pointer; margin: 0 10px 10px 0; }
+button.timer, button.done { background: var(--ink); color: #fff; }
+button.finished { background: var(--green); border-color: var(--green); }
+.end { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: center; }
+.end p { margin: 0 0 12px; }
+.steps.count-3 { grid-template-columns: repeat(3, 1fr); }
+.steps.wide { grid-template-columns: repeat(2, 1fr); }
+.tip { border-left: 6px solid var(--green); padding: 4px 0 4px 18px; font-size: 26px; font-weight: 700; line-height: 1.25; }
+.tip span { display: block; color: var(--green); font-size: 16px; margin-bottom: 4px; }
+.end h2 { margin-top: 24px; }
+.next { display: inline-block; background: var(--ink); color: #fff; font-size: 26px; font-weight: 700; text-decoration: none;
+  padding: 20px 36px; border-radius: 12px; margin: 8px 0; }
+main > h2 { margin-top: 36px; }
+.lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.lessons a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 17px; }
+.lessons b { display: inline-block; min-width: 30px; }
+.lessons .is-done { border-color: var(--green); color: var(--green); }
+.lessons .is-done::after { content: " ✓"; }
+.drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.drawings figcaption { text-align: center; color: var(--ink); }
+@media (max-width: 760px) {
+  .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
+  .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
+  .steps.wide { grid-template-columns: 1fr; }
+  .tip { font-size: 22px; }
+  .end figure { max-width: 220px; }
+}
+</style>
+<script>document.documentElement.classList.add("js")</script></head>
+<body data-lesson="54"><main>
+<p class="where"><a href="../index.html">Everyday Drawing</a> Lesson 54 of 96</p>
+<section><header><span>First 3 minutes</span><h1>Draw only the holes</h1></header>
+<div class="exercise"><ol class='do'><li>Look at a chair. Find the empty spaces between its legs and bars.</li><li>Draw only these spaces. Do not draw the chair.</li><li>Colour them in and look: the chair is there.</li></ol><figure><svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example sheet"><path d="M172 26 L206 26 L206 96 L172 96 Z" fill="#DC2F2F" stroke="none"/><path d="M172.6 25.8 L189 25.8 L206.2 26 L206 49.3 L206 72.7 L206.5 96.5 L189 95.7 L171.5 96.2 L172 72.7 L172 49.3 L171.6 26.2" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M223 26 L257 26 L257 96 L223 96 Z" fill="#DC2F2F" stroke="none"/><path d="M222.5 26.5 L240 26.4 L256.5 26.2 L257 49.3 L257 72.7 L257.1 95.9 L240 95.7 L222.9 96.3 L221.9 72.7 L221.9 49.3 L222.7 26.3" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M274 26 L308 26 L308 96 L274 96 Z" fill="#DC2F2F" stroke="none"/><path d="M273.9 26.2 L291 26 L308.6 26.5 L306.9 49.3 L306.9 72.7 L308.3 95.9 L291 96.4 L273.5 96.4 L275.2 72.7 L275.2 49.3 L273.6 25.6" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 146 L308 146 L308 180 L172 180 Z" fill="#DC2F2F" stroke="none"/><path d="M171.4 145.6 L199.2 144.6 L226.4 143.7 L253.6 143.7 L280.8 144.6 L307.7 146.2 L308.7 163 L308.5 179.8 L280.8 179.3 L253.6 178.8 L226.4 178.8 L199.2 179.3 L172.2 179.5 L172.5 163 L172.5 146.5" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 198 L308 198 L308 240 L172 240 Z" fill="#DC2F2F" stroke="none"/><path d="M172.4 198 L199.2 197.7 L226.4 197.5 L253.6 197.5 L280.8 197.7 L307.9 197.6 L307.5 212 L307.5 226 L307.9 240.3 L280.8 240.5 L253.6 240.8 L226.4 240.8 L199.2 240.5 L171.4 240.2 L171.5 226 L171.5 212 L171.6 198.2" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Only the red holes are drawn.</figcaption></figure></div>
+<button class='timer js-only' data-minutes='3'>Start 3 minutes</button></section>
+<section><header><span>Next 4 minutes</span><h1>Draw: Puzzle</h1></header><ol class='steps count-4'><li><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 1"><path d="M103.6 88.3 L104.1 75 L104.6 62.3 L81.3 61.5 L58.7 61.5 L35.6 62.2 L36.6 87.3 L36.6 112.7 L36.1 138.3 L58.7 138.8 L81.3 138.8 L103.5 137.5 L104.2 125 L104.1 112.1" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>1</b>Draw a square, open on the right.</p></li><li><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 2"><path d="M103.6 88.3 L104.1 75 L104.6 62.3 L81.3 61.5 L58.7 61.5 L35.6 62.2 L36.6 87.3 L36.6 112.7 L36.1 138.3 L58.7 138.8 L81.3 138.8 L103.5 137.5 L104.2 125 L104.1 112.1" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M103.9 88.1 C104.3 88.8 105.6 91.9 106.7 92 C107.7 92 108.9 89.3 110.2 88.4 C111.6 87.4 113.3 86.7 114.9 86.3 C116.5 86 118.3 86 119.9 86.1 C121.5 86.3 123.3 86.7 124.7 87.4 C126.2 88.2 127.5 89.6 128.6 90.9 C129.7 92.1 130.7 93.4 131.3 94.9 C131.8 96.4 132 98.2 131.9 99.9 C131.9 101.6 131.7 103.5 131.1 105.1 C130.5 106.7 129.4 108.2 128.3 109.4 C127.2 110.6 126 111.7 124.6 112.4 C123.2 113.2 121.4 113.8 119.8 114 C118.1 114.2 116.2 114.1 114.6 113.7 C113.1 113.3 111.6 112.5 110.3 111.6 C108.9 110.6 107.7 107.8 106.7 107.9 C105.7 108 104.5 111.4 104 112.1" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>2</b>Add a round knob.</p></li><li><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 3"><path d="M103.6 88.3 L104.1 75 L104.6 62.3 L81.3 61.5 L58.7 61.5 L35.6 62.2 L36.6 87.3 L36.6 112.7 L36.1 138.3 L58.7 138.8 L81.3 138.8 L103.5 137.5 L104.2 125 L104.1 112.1" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M103.9 88.1 C104.3 88.8 105.6 91.9 106.7 92 C107.7 92 108.9 89.3 110.2 88.4 C111.6 87.4 113.3 86.7 114.9 86.3 C116.5 86 118.3 86 119.9 86.1 C121.5 86.3 123.3 86.7 124.7 87.4 C126.2 88.2 127.5 89.6 128.6 90.9 C129.7 92.1 130.7 93.4 131.3 94.9 C131.8 96.4 132 98.2 131.9 99.9 C131.9 101.6 131.7 103.5 131.1 105.1 C130.5 106.7 129.4 108.2 128.3 109.4 C127.2 110.6 126 111.7 124.6 112.4 C123.2 113.2 121.4 113.8 119.8 114 C118.1 114.2 116.2 114.1 114.6 113.7 C113.1 113.3 111.6 112.5 110.3 111.6 C108.9 110.6 107.7 107.8 106.7 107.9 C105.7 108 104.5 111.4 104 112.1" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M145.8 88 L146.5 75 L145.6 61.7 L168.7 62.5 L191.3 62.5 L213.6 62.6 L214.7 87.3 L214.7 112.7 L214 137.5 L191.3 137.4 L168.7 137.4 L146.2 137.6 L146 125 L146.4 111.7" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>3</b>Draw a second square, open on the left.</p></li><li><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 4"><path d="M103.6 88.3 L104.1 75 L104.6 62.3 L81.3 61.5 L58.7 61.5 L35.6 62.2 L36.6 87.3 L36.6 112.7 L36.1 138.3 L58.7 138.8 L81.3 138.8 L103.5 137.5 L104.2 125 L104.1 112.1" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M103.9 88.1 C104.3 88.8 105.6 91.9 106.7 92 C107.7 92 108.9 89.3 110.2 88.4 C111.6 87.4 113.3 86.7 114.9 86.3 C116.5 86 118.3 86 119.9 86.1 C121.5 86.3 123.3 86.7 124.7 87.4 C126.2 88.2 127.5 89.6 128.6 90.9 C129.7 92.1 130.7 93.4 131.3 94.9 C131.8 96.4 132 98.2 131.9 99.9 C131.9 101.6 131.7 103.5 131.1 105.1 C130.5 106.7 129.4 108.2 128.3 109.4 C127.2 110.6 126 111.7 124.6 112.4 C123.2 113.2 121.4 113.8 119.8 114 C118.1 114.2 116.2 114.1 114.6 113.7 C113.1 113.3 111.6 112.5 110.3 111.6 C108.9 110.6 107.7 107.8 106.7 107.9 C105.7 108 104.5 111.4 104 112.1" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M145.8 88 L146.5 75 L145.6 61.7 L168.7 62.5 L191.3 62.5 L213.6 62.6 L214.7 87.3 L214.7 112.7 L214 137.5 L191.3 137.4 L168.7 137.4 L146.2 137.6 L146 125 L146.4 111.7" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M146.1 88.1 C146.4 88.6 147 91.3 147.9 91.3 C148.8 91.2 150.3 88.8 151.7 87.8 C153.2 86.9 154.8 86 156.5 85.6 C158.1 85.1 160.1 85 161.9 85.2 C163.6 85.4 165.3 86 166.9 86.8 C168.4 87.6 170 88.7 171.2 90 C172.4 91.4 173.4 93.2 174 94.8 C174.7 96.4 174.9 98.1 174.9 99.8 C174.9 101.6 174.6 103.7 174 105.4 C173.4 107.1 172.4 108.4 171.2 109.8 C170 111.1 168.4 112.5 166.8 113.4 C165.2 114.2 163.5 114.7 161.8 114.9 C160.1 115.1 158.2 115.2 156.5 114.7 C154.8 114.3 153.1 113.3 151.6 112.2 C150.2 111.2 148.6 108.5 147.7 108.4 C146.7 108.4 146.4 111.3 146.2 111.9" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>4</b>Give it a round hole: the knob fits.</p></li></ol><ol class='do'><li>Draw it 3 times. Follow the pictures.</li><li>Hide the pictures. Draw it 2 times from memory.</li><li>Show the pictures. Compare and fix one thing.</li></ol><button class='hide js-only'>Hide the pictures</button><button class='timer js-only' data-minutes='4'>Start 4 minutes</button></section>
+<section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Puzzle"><path d="M103.6 88.3 L104.1 75 L104.6 62.3 L81.3 61.5 L58.7 61.5 L35.6 62.2 L36.6 87.3 L36.6 112.7 L36.1 138.3 L58.7 138.8 L81.3 138.8 L103.5 137.5 L104.2 125 L104.1 112.1" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M103.9 88.1 C104.3 88.8 105.6 91.9 106.7 92 C107.7 92 108.9 89.3 110.2 88.4 C111.6 87.4 113.3 86.7 114.9 86.3 C116.5 86 118.3 86 119.9 86.1 C121.5 86.3 123.3 86.7 124.7 87.4 C126.2 88.2 127.5 89.6 128.6 90.9 C129.7 92.1 130.7 93.4 131.3 94.9 C131.8 96.4 132 98.2 131.9 99.9 C131.9 101.6 131.7 103.5 131.1 105.1 C130.5 106.7 129.4 108.2 128.3 109.4 C127.2 110.6 126 111.7 124.6 112.4 C123.2 113.2 121.4 113.8 119.8 114 C118.1 114.2 116.2 114.1 114.6 113.7 C113.1 113.3 111.6 112.5 110.3 111.6 C108.9 110.6 107.7 107.8 106.7 107.9 C105.7 108 104.5 111.4 104 112.1" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M145.8 88 L146.5 75 L145.6 61.7 L168.7 62.5 L191.3 62.5 L213.6 62.6 L214.7 87.3 L214.7 112.7 L214 137.5 L191.3 137.4 L168.7 137.4 L146.2 137.6 L146 125 L146.4 111.7" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M146.1 88.1 C146.4 88.6 147 91.3 147.9 91.3 C148.8 91.2 150.3 88.8 151.7 87.8 C153.2 86.9 154.8 86 156.5 85.6 C158.1 85.1 160.1 85 161.9 85.2 C163.6 85.4 165.3 86 166.9 86.8 C168.4 87.6 170 88.7 171.2 90 C172.4 91.4 173.4 93.2 174 94.8 C174.7 96.4 174.9 98.1 174.9 99.8 C174.9 101.6 174.6 103.7 174 105.4 C173.4 107.1 172.4 108.4 171.2 109.8 C170 111.1 168.4 112.5 166.8 113.4 C165.2 114.2 163.5 114.7 161.8 114.9 C160.1 115.1 158.2 115.2 156.5 114.7 C154.8 114.3 153.1 113.3 151.6 112.2 C150.2 111.2 148.6 108.5 147.7 108.4 C146.7 108.4 146.4 111.3 146.2 111.9" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><div>
+<p class="tip"><span>Tip to draw better</span>When something looks wrong, check the empty spaces.</p>
+<p><b>New in your library:</b> Puzzle. Use it for teamwork, integration or a missing piece.</p>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+</main><script>const lessonNumber = document.body.dataset.lesson;
+const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
+
+function clock(seconds) {
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+}
+
+document.querySelectorAll(".timer").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (button.dataset.running) return;
+    button.dataset.running = "yes";
+    button.classList.remove("finished");
+    const end = Date.now() + button.dataset.minutes * 60000;
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      button.textContent = left ? clock(left) : "Time is up. Go on.";
+      if (left) return setTimeout(tick, 250);
+      button.classList.add("finished");
+      delete button.dataset.running;
+    };
+    tick();
+  });
+});
+
+// Mini notes have no pictures to hide.
+const hide = document.querySelector(".hide");
+hide?.addEventListener("click", () => {
+  const hidden = hide.closest("section").classList.toggle("pictures-hidden");
+  hide.textContent = hidden ? "Show the pictures" : "Hide the pictures";
+});
+
+const done = document.querySelector(".done");
+function showDone() {
+  done.textContent = "Done. See you next time!";
+  done.classList.add("finished");
+}
+if (localStorage.getItem(DONE_KEY)) showDone();
+done.addEventListener("click", () => {
+  localStorage.setItem(DONE_KEY, "yes");
+  showDone();
+});
+</script></body></html>

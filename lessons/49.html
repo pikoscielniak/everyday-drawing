@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 49: Warning</title><style>:root { --ink: #1D2433; --soft: #5B6475; --line: #E1E5EC; --blue: #2563EB; --green: #15924B; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 19px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 20px 20px 60px; }
+svg { display: block; width: 100%; height: auto; }
+figure { margin: 0; }
+html:not(.js) .js-only { display: none; }
+.where { color: var(--soft); font-size: 16px; margin: 0 0 18px; }
+.where a { color: var(--ink); font-weight: 700; text-decoration: none; margin-right: 12px; }
+section { border-top: 4px solid var(--ink); padding: 18px 0 44px; }
+header span { color: var(--soft); font-weight: 600; }
+h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.15; margin: 2px 0 18px; }
+h2 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+.do { margin: 0 0 18px; padding-left: 30px; font-size: 21px; }
+.do li { margin-bottom: 10px; padding-left: 6px; }
+.do li::marker { font-weight: 800; }
+.exercise { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; margin-bottom: 8px; }
+.exercise figure { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+figcaption { color: var(--soft); font-size: 15px; }
+.steps { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.steps li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 12px; }
+.steps p { margin: 6px 0 0; font-size: 17px; line-height: 1.35; }
+.steps b { margin-right: 8px; }
+.pictures-hidden .steps { visibility: hidden; }
+button { font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; padding: 14px 22px; border-radius: 10px; border: 2px solid var(--ink);
+  background: #fff; color: var(--ink); cursor: pointer; margin: 0 10px 10px 0; }
+button.timer, button.done { background: var(--ink); color: #fff; }
+button.finished { background: var(--green); border-color: var(--green); }
+.end { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: center; }
+.end p { margin: 0 0 12px; }
+.steps.count-3 { grid-template-columns: repeat(3, 1fr); }
+.steps.wide { grid-template-columns: repeat(2, 1fr); }
+.tip { border-left: 6px solid var(--green); padding: 4px 0 4px 18px; font-size: 26px; font-weight: 700; line-height: 1.25; }
+.tip span { display: block; color: var(--green); font-size: 16px; margin-bottom: 4px; }
+.end h2 { margin-top: 24px; }
+.next { display: inline-block; background: var(--ink); color: #fff; font-size: 26px; font-weight: 700; text-decoration: none;
+  padding: 20px 36px; border-radius: 12px; margin: 8px 0; }
+main > h2 { margin-top: 36px; }
+.lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.lessons a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 17px; }
+.lessons b { display: inline-block; min-width: 30px; }
+.lessons .is-done { border-color: var(--green); color: var(--green); }
+.lessons .is-done::after { content: " ✓"; }
+.drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.drawings figcaption { text-align: center; color: var(--ink); }
+@media (max-width: 760px) {
+  .exercise, .end { grid-template-columns: 1fr; gap: 14px; }
+  .steps, .steps.count-3 { grid-template-columns: 1fr 1fr; }
+  .steps.wide { grid-template-columns: 1fr; }
+  .tip { font-size: 22px; }
+  .end figure { max-width: 220px; }
+}
+</style>
+<script>document.documentElement.classList.add("js")</script></head>
+<body data-lesson="49"><main>
+<p class="where"><a href="../index.html">Everyday Drawing</a> Lesson 49 of 96</p>
+<section><header><span>First 3 minutes</span><h1>12 triangles</h1></header>
+<div class="exercise"><ol class='do'><li>Draw 12 triangles. Start each one at the top.</li><li>Make all three sides equally long.</li><li>Draw a smaller triangle inside each one.</li></ol><figure><svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example sheet"><path d="M50.1 23.6 L61.6 44.5 L72.9 65.2 L84.4 86.3 L61.3 86 L38.7 86 L16.6 85.6 L26.6 64.9 L37.9 44.2 L49.5 23.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M49.9 46.2 L58.9 61.3 L66.6 76.6 L50 77.6 L33.4 76.5 L41.1 61.3 L50.4 46.5" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M125.7 23.6 L136.5 45.1 L147.9 65.8 L160.4 85.7 L137.3 85.6 L114.7 85.6 L92 86.6 L104.1 65.8 L115.4 45.1 L126.3 24.6" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M126.4 46.3 L134 61.8 L143.5 76.4 L126 77.3 L109.4 76.4 L117.8 61.7 L126.1 45.5" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M201.7 24.1 L212.5 45.1 L223.9 65.8 L235.6 85.7 L213.3 86.6 L190.7 86.6 L168.1 85.9 L180.4 65.9 L191.7 45.2 L201.4 24.2" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M202.2 46.2 L209.9 61.8 L218.6 76.6 L202 76.5 L184.8 77 L193.4 61.5 L201.6 45.7" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M277.8 24 L289.7 44.5 L301 65.1 L312 85.8 L289.3 85.1 L266.7 85.1 L243.9 86.6 L255.7 65.5 L267.1 44.9 L278.3 23.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M277.9 46.4 L286.5 61.5 L294.8 77.3 L278 76.8 L261.2 76.4 L269.3 61.4 L277.9 46" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M354.5 24.6 L365.2 44.7 L376.5 65.4 L387.9 85.8 L365.3 85 L342.7 85 L320.1 85.9 L331.5 65.4 L342.8 44.8 L354.1 23.7" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M353.8 46.2 L362.9 61.3 L370.4 76.4 L354 76.9 L337.2 76.6 L345.2 61.3 L354.6 46.4" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M430.3 24.4 L442.1 44.2 L453.5 64.9 L464.5 85.8 L441.3 86.1 L418.7 86.1 L395.7 85.9 L407.7 65.5 L419 44.9 L430.5 24.2" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M430.1 46 L438.4 61.6 L446.4 77.5 L430 77.5 L413.5 76.7 L421.7 61.6 L430.6 46.5" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50.4 143.7 L60.4 165.2 L71.8 185.8 L83.5 206.5 L61.3 205.4 L38.7 205.4 L15.5 205.9 L28.3 185.9 L39.6 165.2 L50.2 144.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M49.4 165.4 L57.9 181.8 L67.5 197.1 L50 197.1 L32.6 197.3 L41.8 181.6 L49.8 166.4" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M126.2 143.5 L137.9 164.4 L149.2 185 L160 205.8 L137.3 205.6 L114.7 205.6 L92.3 205.9 L104.4 185.9 L115.7 165.3 L126.6 143.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M126 165.9 L134 181.8 L143 196.6 L126 197.6 L108.8 197 L117 181.2 L126.2 166.4" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 144.4 L213.4 164.7 L224.7 185.3 L236.3 206.1 L213.3 206.1 L190.7 206.1 L167.9 206.6 L179.1 185.2 L190.4 164.5 L202.3 143.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M202.2 166 L210.5 181.5 L219.4 197.3 L202 197 L184.5 196.8 L194 181.8 L201.8 165.7" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M277.5 144.3 L289.3 164.7 L300.6 185.4 L311.6 205.5 L289.3 206.6 L266.7 206.6 L243.5 206.2 L256.1 185.7 L267.4 165.1 L278.1 143.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M277.4 166.2 L286.2 181.7 L294.4 197.2 L278 197.2 L260.7 196.8 L269.2 181.3 L277.8 166.3" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M354 144.2 L365.3 164.7 L376.6 185.3 L387.6 205.5 L365.3 205.7 L342.7 205.7 L319.9 206.3 L332.3 185.9 L343.6 165.2 L353.4 143.9" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M353.6 165.4 L362.2 181.7 L371.3 196.7 L354 196.9 L337 197.1 L345.4 181.5 L353.6 166.5" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M430 143.6 L440.3 165.2 L451.6 185.9 L464.2 205.8 L441.3 206.1 L418.7 206.1 L395.5 205.8 L406.6 184.9 L417.9 164.3 L429.8 143.5" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M430.1 166.5 L438.2 181.7 L446.5 197 L430 196.6 L412.6 196.6 L421.7 181.6 L430.3 165.9" fill="none" stroke="#DC2F2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Your sheet looks like this.</figcaption></figure></div>
+<button class='timer js-only' data-minutes='3'>Start 3 minutes</button></section>
+<section><header><span>Next 4 minutes</span><h1>Draw: Warning</h1></header><ol class='steps count-4'><li><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 1"><path d="M119.7 22 L133.4 46.7 L146.9 71.3 L160.7 95.7 L174.9 120 L189.4 144 L204.4 168.6 L176 167.8 L148 167.7 L120 167.7 L92 167.7 L64 167.8 L35.5 168.1 L50.8 144.1 L65.4 120.2 L79.7 96 L93.4 71.5 L106.8 46.8 L119.6 22" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>1</b>Draw a big triangle.</p></li><li><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 2"><path d="M119.7 22 L133.4 46.7 L146.9 71.3 L160.7 95.7 L174.9 120 L189.4 144 L204.4 168.6 L176 167.8 L148 167.7 L120 167.7 L92 167.7 L64 167.8 L35.5 168.1 L50.8 144.1 L65.4 120.2 L79.7 96 L93.4 71.5 L106.8 46.8 L119.6 22" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M120.1 48.2 L131.9 69.6 L143.9 91.1 L156.1 112.5 L168.5 133.8 L181.2 155.1 L156.6 154.8 L132.2 154.7 L107.8 154.7 L83.4 154.8 L59.6 155 L70.9 133.4 L83 111.9 L95.2 90.5 L107.5 69.2 L120 48" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>2</b>Draw a smaller triangle inside.</p></li><li><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 3"><path d="M119.7 22 L133.4 46.7 L146.9 71.3 L160.7 95.7 L174.9 120 L189.4 144 L204.4 168.6 L176 167.8 L148 167.7 L120 167.7 L92 167.7 L64 167.8 L35.5 168.1 L50.8 144.1 L65.4 120.2 L79.7 96 L93.4 71.5 L106.8 46.8 L119.6 22" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M120.1 48.2 L131.9 69.6 L143.9 91.1 L156.1 112.5 L168.5 133.8 L181.2 155.1 L156.6 154.8 L132.2 154.7 L107.8 154.7 L83.4 154.8 L59.6 155 L70.9 133.4 L83 111.9 L95.2 90.5 L107.5 69.2 L120 48" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M119.9 84.5 C120 87.6 120.7 96.8 120.7 103 C120.6 109.2 119.8 118.6 119.6 121.7" fill="none" stroke="#DC2F2F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>3</b>Draw a thick red line.</p></li><li><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Step 4"><path d="M119.7 22 L133.4 46.7 L146.9 71.3 L160.7 95.7 L174.9 120 L189.4 144 L204.4 168.6 L176 167.8 L148 167.7 L120 167.7 L92 167.7 L64 167.8 L35.5 168.1 L50.8 144.1 L65.4 120.2 L79.7 96 L93.4 71.5 L106.8 46.8 L119.6 22" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M120.1 48.2 L131.9 69.6 L143.9 91.1 L156.1 112.5 L168.5 133.8 L181.2 155.1 L156.6 154.8 L132.2 154.7 L107.8 154.7 L83.4 154.8 L59.6 155 L70.9 133.4 L83 111.9 L95.2 90.5 L107.5 69.2 L120 48" fill="none" stroke="#B4BBC7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M119.9 84.5 C120 87.6 120.7 96.8 120.7 103 C120.6 109.2 119.8 118.6 119.6 121.7" fill="none" stroke="#B4BBC7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="141" r="6" fill="#DC2F2F" stroke="none"/></svg><p><b>4</b>Add a red dot under it.</p></li></ol><ol class='do'><li>Draw it 3 times. Follow the pictures.</li><li>Hide the pictures. Draw it 2 times from memory.</li><li>Show the pictures. Compare and fix one thing.</li></ol><button class='hide js-only'>Hide the pictures</button><button class='timer js-only' data-minutes='4'>Start 4 minutes</button></section>
+<section class="end"><figure><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warning"><path d="M119.7 22 L133.4 46.7 L146.9 71.3 L160.7 95.7 L174.9 120 L189.4 144 L204.4 168.6 L176 167.8 L148 167.7 L120 167.7 L92 167.7 L64 167.8 L35.5 168.1 L50.8 144.1 L65.4 120.2 L79.7 96 L93.4 71.5 L106.8 46.8 L119.6 22" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M120.1 48.2 L131.9 69.6 L143.9 91.1 L156.1 112.5 L168.5 133.8 L181.2 155.1 L156.6 154.8 L132.2 154.7 L107.8 154.7 L83.4 154.8 L59.6 155 L70.9 133.4 L83 111.9 L95.2 90.5 L107.5 69.2 L120 48" fill="none" stroke="#1D2433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M119.9 84.5 C120 87.6 120.7 96.8 120.7 103 C120.6 109.2 119.8 118.6 119.6 121.7" fill="none" stroke="#DC2F2F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="141" r="6" fill="#DC2F2F" stroke="none"/></svg></figure><div>
+<p class="tip"><span>Tip to draw better</span>Use red only for one thing, and everyone sees it.</p>
+<p><b>New in your library:</b> Warning. Use it for a risk, a danger or an urgent problem.</p>
+<h2>That's it for today. Thank you!</h2><p>See you tomorrow or in a few days.</p><button class="done js-only">Done</button></div></section>
+</main><script>const lessonNumber = document.body.dataset.lesson;
+const DONE_KEY = "everyday-drawing-done-" + lessonNumber;
+
+function clock(seconds) {
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+}
+
+document.querySelectorAll(".timer").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (button.dataset.running) return;
+    button.dataset.running = "yes";
+    button.classList.remove("finished");
+    const end = Date.now() + button.dataset.minutes * 60000;
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      button.textContent = left ? clock(left) : "Time is up. Go on.";
+      if (left) return setTimeout(tick, 250);
+      button.classList.add("finished");
+      delete button.dataset.running;
+    };
+    tick();
+  });
+});
+
+// Mini notes have no pictures to hide.
+const hide = document.querySelector(".hide");
+hide?.addEventListener("click", () => {
+  const hidden = hide.closest("section").classList.toggle("pictures-hidden");
+  hide.textContent = hidden ? "Show the pictures" : "Hide the pictures";
+});
+
+const done = document.querySelector(".done");
+function showDone() {
+  done.textContent = "Done. See you next time!";
+  done.classList.add("finished");
+}
+if (localStorage.getItem(DONE_KEY)) showDone();
+done.addEventListener("click", () => {
+  localStorage.setItem(DONE_KEY, "yes");
+  showDone();
+});
+</script></body></html>
